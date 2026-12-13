@@ -47,6 +47,16 @@ def test_preprocessing_is_fit_inside_the_fold(ws):
     assert medians[0] == pytest.approx(X["x1"].iloc[tr].median())
 
 
+def test_blank_cells_do_not_break_any_model(ws):
+    X = ws.inputs()
+    X.loc[::7, "city"] = None
+    X.loc[::5, "x1"] = np.nan
+    for name in ml.ESTIMATORS:
+        for features in (ws.builder(), ml.raw_features):
+            p = ml.build_pipeline(features, name).fit(X.iloc[:400], ws.y.iloc[:400]).predict_proba(X.iloc[400:])
+            assert np.isfinite(p).all()
+
+
 def test_report_numbers_need_a_source(ws):
     auc = ws.read("harness/cv_results.json")["candidates"]["logit"]["cv"]["mean"]["roc_auc"]
     (ws.artifacts / "report.md").write_text(f"CV AUC is {auc:.3f}.\n")

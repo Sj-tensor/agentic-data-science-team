@@ -31,13 +31,18 @@ def _is_text(df: pd.DataFrame) -> list[str]:
     return [c for c in df.columns if not pd.api.types.is_numeric_dtype(df[c])]
 
 
+def _name_blanks(df: pd.DataFrame) -> pd.DataFrame:
+    """A blank text cell becomes its own category. A fixed word, so nothing is learned from other rows."""
+    return df.astype("object").where(df.notna(), "missing").astype(str)
+
+
 def _preprocess() -> ColumnTransformer:
     number = Pipeline([
         ("impute", SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True)),
         ("scale", StandardScaler()),
     ])
     text = Pipeline([
-        ("impute", SimpleImputer(strategy="constant", fill_value="missing", missing_values=None)),
+        ("blank", FunctionTransformer(_name_blanks, feature_names_out="one-to-one")),
         ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=10, sparse_output=False)),
     ])
     return ColumnTransformer([
@@ -59,11 +64,7 @@ def build_pipeline(features, estimator: str, params: dict | None = None) -> Pipe
 
 def raw_features(X: pd.DataFrame) -> pd.DataFrame:
     """Baseline input: the raw columns, with no feature engineering."""
-    out = X.copy()
-    for c in _is_text(out):
-        s = out[c].astype("object")
-        out[c] = s.where(s.notna(), None)
-    return out
+    return X.copy()
 
 
 def baselines() -> dict[str, Pipeline]:
