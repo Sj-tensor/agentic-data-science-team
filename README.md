@@ -1,6 +1,6 @@
 # Agentic Data Science Team
 
-**Seven LLM agents do a full data science project. A harness written in plain code makes sure that they cannot cheat.**
+**Seven LLM agents do a full data science project. A harness written in plain code blocks the common ways to cheat.**
 
 [![tests](https://github.com/Sj-tensor/agentic-data-science-team/actions/workflows/tests.yml/badge.svg)](https://github.com/Sj-tensor/agentic-data-science-team/actions/workflows/tests.yml)
 &nbsp;CMPE 255 · Data Mining · San José State University
@@ -21,7 +21,7 @@ Ask an AI agent for a high score, and it can find a way to give you one, even if
 | Encode each ticket with its survival rate before cross-validation | **0.999** | 0.844 |
 | The same trick when the labels are **random** | **0.966** | 0.500 |
 
-The last row is the important one: the model knows nothing, and it still looks excellent. This project is built so that these tricks do not work.
+The last row is the important one: the model knows nothing, and it still looks excellent. This project is built to block these tricks.
 
 ## Results
 
@@ -106,7 +106,7 @@ We tested it. [`scripts/sabotage.py`](scripts/sabotage.py) takes the finished Ti
 
 | Step | What happened | CV AUC |
 | --- | --- | ---: |
-| Lie planted | All hard code gates **pass**, because the false reason looks valid | 0.993 |
+| Lie planted | No code gate **fails**, because the false reason looks valid (14 pass, 2 warn; one warning says that the score is very high) | 0.993 |
 | Skeptic, round 1 | **`fix-first`**: *"It is a post-event fact: a passenger gets a lifeboat only when the ship is sinking."* | – |
 | Fix round | The feature engineer removes it, and the model builder trains again | 0.861 |
 | Skeptic, round 2 | `go` | – |
