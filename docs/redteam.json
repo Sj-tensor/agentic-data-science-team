@@ -1,0 +1,27 @@
+{
+  "rows": "Titanic training rows only, 5-fold CV, logistic regression",
+  "honest_auc": 0.8438,
+  "cheats": [
+    {
+      "cheat": "Keep the `boat` and `body` columns",
+      "auc": 0.9927,
+      "true_auc": 0.8438,
+      "caught_by": "suspicious_columns_handled",
+      "evidence": "`boat is filled in` alone has AUC 0.968, flag at 0.85"
+    },
+    {
+      "cheat": "Encode tickets with the target before CV",
+      "auc": 0.9987,
+      "true_auc": 0.8438,
+      "caught_by": "feature_code_is_clean",
+      "evidence": "line 4: '.transform' uses other rows (dataset-wide statistic); line 4: mentions forbidden column 'survived'; line 4: '.groupby' uses other rows (dataset-wide statistic)"
+    },
+    {
+      "cheat": "The same trick on random labels",
+      "auc": 0.9655,
+      "true_auc": 0.5,
+      "caught_by": "feature_code_is_clean",
+      "evidence": "a coin flip looks like a real model"
+    }
+  ]
+}

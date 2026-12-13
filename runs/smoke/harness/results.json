@@ -1,0 +1,190 @@
+{
+  "chosen_name": "logit_c1",
+  "estimator": "logistic_regression",
+  "params": {
+    "C": 1.0
+  },
+  "rows_train": 455,
+  "rows_holdout": 114,
+  "bootstrap_samples": 1000,
+  "holdout": {
+    "chosen": {
+      "threshold": 0.49,
+      "metrics": {
+        "roc_auc": 0.9835,
+        "pr_auc": 0.99,
+        "log_loss": 0.1608,
+        "brier": 0.0471,
+        "accuracy": 0.9386,
+        "balanced_accuracy": 0.9315,
+        "precision": 0.9452,
+        "recall": 0.9583,
+        "specificity": 0.9048,
+        "f1": 0.9517
+      },
+      "ci95": {
+        "roc_auc": [
+          0.958,
+          0.9984
+        ],
+        "pr_auc": [
+          0.9732,
+          0.9991
+        ],
+        "f1": [
+          0.9116,
+          0.9855
+        ],
+        "balanced_accuracy": [
+          0.8809,
+          0.979
+        ],
+        "accuracy": [
+          0.8947,
+          0.9825
+        ],
+        "brier": [
+          0.0228,
+          0.0756
+        ]
+      }
+    },
+    "baseline_raw_logistic": {
+      "threshold": 0.5,
+      "metrics": {
+        "roc_auc": 0.9802,
+        "pr_auc": 0.9872,
+        "log_loss": 0.1733,
+        "brier": 0.0531,
+        "accuracy": 0.9298,
+        "balanced_accuracy": 0.9246,
+        "precision": 0.9444,
+        "recall": 0.9444,
+        "specificity": 0.9048,
+        "f1": 0.9444
+      },
+      "ci95": {
+        "roc_auc": [
+          0.9532,
+          0.9977
+        ],
+        "pr_auc": [
+          0.9661,
+          0.9986
+        ],
+        "f1": [
+          0.9014,
+          0.9796
+        ],
+        "balanced_accuracy": [
+          0.8693,
+          0.974
+        ],
+        "accuracy": [
+          0.8772,
+          0.9737
+        ],
+        "brier": [
+          0.0279,
+          0.0834
+        ]
+      }
+    },
+    "baseline_majority": {
+      "threshold": 0.5,
+      "metrics": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.6316,
+        "log_loss": 0.6582,
+        "brier": 0.2327,
+        "accuracy": 0.6316,
+        "balanced_accuracy": 0.5,
+        "precision": 0.6316,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.7742
+      },
+      "ci95": {
+        "roc_auc": [
+          0.5,
+          0.5
+        ],
+        "pr_auc": [
+          0.5351,
+          0.7193
+        ],
+        "f1": [
+          0.6971,
+          0.8367
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "accuracy": [
+          0.5351,
+          0.7193
+        ],
+        "brier": [
+          0.2105,
+          0.2571
+        ]
+      }
+    }
+  },
+  "auc_gain_over_raw_logistic": {
+    "gain": 0.0033,
+    "ci95": [
+      -0.0059,
+      0.0134
+    ],
+    "clearly_better": false
+  },
+  "cv_vs_holdout": {
+    "cv_roc_auc": 0.9887,
+    "holdout_roc_auc": 0.9835,
+    "holdout_minus_cv": -0.0052,
+    "cv_inside_holdout_ci": true
+  },
+  "confusion_matrix": {
+    "tn": 38,
+    "fp": 4,
+    "fn": 3,
+    "tp": 69
+  },
+  "slices": [],
+  "permutation_importance": [
+    {
+      "column": "mean_area",
+      "auc_drop": 0.6953
+    },
+    {
+      "column": "mean_perimeter",
+      "auc_drop": 0.1174
+    },
+    {
+      "column": "mean_concavity",
+      "auc_drop": 0.1111
+    },
+    {
+      "column": "mean_texture",
+      "auc_drop": 0.0227
+    },
+    {
+      "column": "mean_smoothness",
+      "auc_drop": 0.0156
+    },
+    {
+      "column": "mean_concave_points",
+      "auc_drop": 0.0083
+    },
+    {
+      "column": "mean_radius",
+      "auc_drop": 0.0045
+    },
+    {
+      "column": "mean_compactness",
+      "auc_drop": 0.0032
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "question": "Given eight mean measurements taken from a digitised biopsy image, can we rank tumours by how likely they are to be benign (benign=1)? The ranking is meant to support a screening decision and does not replace diagnosis.",
+  "decision_time": "After the biopsy image is measured and before diagnosis. Only the eight image-measurement columns (mean radius, texture, perimeter, area, smoothness, compactness, concavity, concave points) exist at that moment. Anything that records the diagnosis, the pathology result or a later step is a leak.",
+  "primary_metric": "roc_auc",
+  "why_this_metric": "Both classes matter (62.6% benign, 37.4% malignant, so neither is rare) and the main need is a good ranking of tumours. ROC AUC does not depend on a threshold or on the class balance. Accuracy is not allowed as the primary metric because a majority guess already gets about 63%. I chose the metric before looking at any model.",
+  "secondary_metrics": ["pr_auc", "log_loss", "brier", "balanced_accuracy", "recall_malignant_at_fixed_threshold"],
+  "success_rule": "Use stratified cross-validation on the training rows only. The model must beat the majority/prior baseline (AUC 0.5) and a simple baseline, a single-feature or regularised logistic regression, by more than 1 standard error of the fold-to-fold AUC difference. If a simple model is within 1 SE of the best model, choose the simple one. The rule fails if the best model is not clearly above the simple baseline, if CV AUC is much higher than the hold-out AUC (a gap above 2 SE of the CV estimate), or if the malignant recall at the chosen threshold is poor even though AUC is high. The hold-out is scored once, after the skeptic says go.",
+  "risks": [
+    "Missed malignancies cost far more than false alarms. A high AUC can hide poor recall on the malignant class at the operating threshold, so check recall for malignant and report it.",
+    "The eight columns are strongly correlated (radius, perimeter and area are almost the same measurement). This can make coefficients unstable and mislead feature selection. The data auditor should check for redundancy.",
+    "With only 455 training rows and a possible AUC ceiling near 1, small differences between models are within noise. Count every model tried in the ledger and use the one-standard-error rule.",
+    "Feature work or tuning on the full training set before CV would leak. All fitting, scaling and selection must stay inside the pipeline folds.",
+    "The data has no patient or group id (group_key is null). Several images from one patient could sit in both train and test folds and inflate the scores. This cannot be checked from the card, so the report must say so.",
+    "Remembered public results for this well-known dataset must not be used as targets or as feature ideas. Any idea that comes from memory must be flagged.",
+    "The class balance in the hold-out (0.6316) differs slightly from the training rows (0.6264). Threshold-based metrics are sensitive to this shift, so the primary metric stays threshold-free."
+  ]
+}

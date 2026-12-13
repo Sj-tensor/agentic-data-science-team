@@ -1,0 +1,19 @@
+{
+  "excluded_columns": [],
+  "kept_suspicious": [
+    {"column": "mean_concave_points", "reason": "Flagged (single-column AUC 0.9615). It is an image-derived measurement of the cell nuclei, computed from the biopsy image. That exists at decision time (after the image is measured, before diagnosis). It is strong and legal; the missingness AUC is 0.5, so there is no missingness leak."},
+    {"column": "mean_perimeter", "reason": "Flagged (AUC 0.9404). Geometric measurement from the biopsy image, available at decision time. Strong but legal."},
+    {"column": "mean_radius", "reason": "Flagged (AUC 0.9274). Geometric measurement from the biopsy image, available at decision time."},
+    {"column": "mean_area", "reason": "Flagged (AUC 0.9270). Geometric measurement from the biopsy image, available at decision time."},
+    {"column": "mean_concavity", "reason": "Flagged (AUC 0.9242). Shape measurement from the biopsy image, available at decision time."}
+  ],
+  "quality_issues": [
+    {"column": "mean_radius / mean_perimeter / mean_area", "issue": "Near-duplicate information: perimeter and area are geometric functions of radius, so these columns are strongly collinear.", "evidence": "Single-column AUCs are 0.9274, 0.9404 and 0.9270; ds profile shows matching ranges (radius 6.98-28.11, perimeter 43.79-188.5, area 143.5-2501).", "advice": "Keep them for now. Use regularisation or a tree model, and do not read coefficients or importances of these three separately."},
+    {"column": "mean_concavity / mean_concave_points / mean_compactness", "issue": "Related shape measures that are likely correlated.", "evidence": "AUCs are 0.9242, 0.9615 and 0.8447.", "advice": "Be careful with interpretation. Check the correlations in EDA."},
+    {"column": "mean_area", "issue": "Right-skewed with a long tail.", "evidence": "median 545.2, mean 656.74, max 2501.0", "advice": "Use a scaler or log transform inside the Pipeline. Do not fit it outside the folds."},
+    {"column": "mean_concavity / mean_concave_points", "issue": "Minimum is 0.0, so many rows may share a floor value.", "evidence": "min 0.0 in ds profile for both columns", "advice": "Check how many rows are exactly 0 in EDA. A zero here is probably a real measurement, not a missing value."},
+    {"column": "(all)", "issue": "No data quality problems found in blanks or duplicates. There are no ID, weight or group columns.", "evidence": "missing_pct 0.0 for all 9 columns; duplicate_rows 0; duplicate_rows_ignoring_target 0; missingness AUC 0.5 for every column.", "advice": "None."},
+    {"column": "(all)", "issue": "Small sample and mild class imbalance.", "evidence": "455 rows, positive rate 0.6264", "advice": "Use stratified CV. Compare against the majority baseline (0.6264). Expect noisy estimates."}
+  ],
+  "summary": "No columns excluded. There are 8 numeric features, all measured from the biopsy image, so all are available at the decision time. There are no blanks, no duplicates, no identifiers and no group key. The leakscan flagged 5 columns (AUC 0.92-0.96). I judged them by time, not by score: they are strong, legal image measurements. The missingness AUC is 0.5 everywhere. Main risk is collinearity among radius, perimeter and area. The task is easy, so a high score is plausible and not a sign of leakage on its own. I did not check any hold-out data and used no remembered facts about this public dataset."
+}

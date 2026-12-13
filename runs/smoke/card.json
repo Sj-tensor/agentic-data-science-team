@@ -1,0 +1,36 @@
+{
+  "dataset": "smoke",
+  "title": "Breast cancer (development smoke test)",
+  "question": "Which tumours are benign?",
+  "target": "benign",
+  "decision_time": "After the biopsy image is measured, before diagnosis.",
+  "columns": {},
+  "schema": {
+    "mean_radius": "number",
+    "mean_texture": "number",
+    "mean_perimeter": "number",
+    "mean_area": "number",
+    "mean_smoothness": "number",
+    "mean_compactness": "number",
+    "mean_concavity": "number",
+    "mean_concave_points": "number",
+    "benign": "number"
+  },
+  "slices": [],
+  "group_key": null,
+  "cv_repeats": 1,
+  "sha256_train_file": "6bbb6384d285a2669965e438d6cf3a6a49b1c32b95625b16e5ef05803ee9bdad",
+  "split": {
+    "rows_raw": 569,
+    "exact_duplicates_removed_before_split": 0,
+    "rows_train": 455,
+    "rows_holdout": 114,
+    "holdout_fraction": 0.2,
+    "seed": 2026,
+    "positive_rate_train": 0.6264,
+    "positive_rate_holdout": 0.6316,
+    "exact_rows_in_both_sides": 0,
+    "sha256_train": "6bbb6384d285a2669965e438d6cf3a6a49b1c32b95625b16e5ef05803ee9bdad",
+    "sha256_holdout": "eb3db38d096bf98b3df00e664c586ecbb92cca7071971144d32af40dabb904a2"
+  }
+}

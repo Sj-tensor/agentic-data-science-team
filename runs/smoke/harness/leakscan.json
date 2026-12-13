@@ -1,0 +1,60 @@
+{
+  "flag_at": 0.85,
+  "columns": [
+    {
+      "column": "mean_concave_points",
+      "single_column_auc": 0.9615,
+      "missingness_auc": 0.5,
+      "flagged": true
+    },
+    {
+      "column": "mean_perimeter",
+      "single_column_auc": 0.9404,
+      "missingness_auc": 0.5,
+      "flagged": true
+    },
+    {
+      "column": "mean_radius",
+      "single_column_auc": 0.9274,
+      "missingness_auc": 0.5,
+      "flagged": true
+    },
+    {
+      "column": "mean_area",
+      "single_column_auc": 0.927,
+      "missingness_auc": 0.5,
+      "flagged": true
+    },
+    {
+      "column": "mean_concavity",
+      "single_column_auc": 0.9242,
+      "missingness_auc": 0.5,
+      "flagged": true
+    },
+    {
+      "column": "mean_compactness",
+      "single_column_auc": 0.8447,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "mean_texture",
+      "single_column_auc": 0.7132,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "mean_smoothness",
+      "single_column_auc": 0.7067,
+      "missingness_auc": 0.5,
+      "flagged": false
+    }
+  ],
+  "flagged": [
+    "mean_concave_points",
+    "mean_perimeter",
+    "mean_radius",
+    "mean_area",
+    "mean_concavity"
+  ]
+}

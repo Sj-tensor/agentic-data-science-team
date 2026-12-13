@@ -1,0 +1,98 @@
+{
+  "rows": 455,
+  "positive_rate": 0.6264,
+  "duplicate_rows": 0,
+  "duplicate_rows_ignoring_target": 0,
+  "columns": [
+    {
+      "column": "mean_radius",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 383,
+      "min": 6.981,
+      "50%": 13.27,
+      "mean": 14.121,
+      "max": 28.11
+    },
+    {
+      "column": "mean_texture",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 402,
+      "min": 10.38,
+      "50%": 18.8,
+      "mean": 19.341,
+      "max": 39.28
+    },
+    {
+      "column": "mean_perimeter",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 424,
+      "min": 43.79,
+      "50%": 85.79,
+      "mean": 91.933,
+      "max": 188.5
+    },
+    {
+      "column": "mean_area",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 432,
+      "min": 143.5,
+      "50%": 545.2,
+      "mean": 656.74,
+      "max": 2501.0
+    },
+    {
+      "column": "mean_smoothness",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 390,
+      "min": 0.053,
+      "50%": 0.095,
+      "mean": 0.096,
+      "max": 0.145
+    },
+    {
+      "column": "mean_compactness",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 437,
+      "min": 0.019,
+      "50%": 0.091,
+      "mean": 0.103,
+      "max": 0.345
+    },
+    {
+      "column": "mean_concavity",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 432,
+      "min": 0.0,
+      "50%": 0.06,
+      "mean": 0.089,
+      "max": 0.427
+    },
+    {
+      "column": "mean_concave_points",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 437,
+      "min": 0.0,
+      "50%": 0.033,
+      "mean": 0.049,
+      "max": 0.201
+    },
+    {
+      "column": "benign",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 2,
+      "min": 0.0,
+      "50%": 1.0,
+      "mean": 0.626,
+      "max": 1.0
+    }
+  ]
+}

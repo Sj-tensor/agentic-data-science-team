@@ -1,0 +1,52 @@
+{
+  "findings": [
+    {
+      "finding": "Every measurement is higher in malignant tumours, and the shape columns carry most of the signal. Concave points is the strongest single column.",
+      "evidence": "Single-column ROC AUC on all 455 train rows: concave_points 0.971, perimeter 0.952, concavity 0.945, area 0.943, radius 0.943, compactness 0.872, texture 0.763, smoothness 0.737. Plot: eda_single_auc.png. These are in-sample rank scores with no fitting, so they carry no CV error bar. They differ slightly from the audit's numbers (e.g. 0.9615 for concave points), so quote one source and not both.",
+      "action": "Use a linear/logistic baseline as the benchmark to beat. A single column already reaches AUC 0.97, so any gain from a complex model must be measured against that."
+    },
+    {
+      "finding": "Radius, perimeter and area are effectively one signal. Concavity, concave points and compactness form a second tight group. Texture and smoothness are nearly independent of the rest.",
+      "evidence": "Spearman rho: radius-area 1.000, radius-perimeter 0.998, perimeter-area 0.997; concavity-concave_points 0.927, compactness-concavity 0.897, compactness-concave_points 0.849. Texture vs other columns 0.27-0.34; texture-smoothness 0.05 (n=455). Plot: eda_correlation.png.",
+      "action": "Do not read separate coefficients or importances for radius/perimeter/area. Use L2 regularisation or a tree model, or keep one size column in a reduced feature set. Keep texture and smoothness because they add information the other columns do not."
+    },
+    {
+      "finding": "Benign share falls sharply with concave points. The top quartile is almost entirely malignant and the bottom quartile entirely benign. The middle is where the errors will be.",
+      "evidence": "Benign share by concave-points quartile: Q1 1.000 (n=114), Q2 0.947 (n=114), Q3 0.540 (n=113), Q4 0.018 (n=114). Texture quartiles go 0.904, 0.772, 0.469, 0.360; smoothness 0.877, 0.667, 0.566, 0.395 (all n 113-114). Plot: eda_quartiles.png. The scatter (eda_scatter.png) shows an overlap band remaining.",
+      "action": "Report error analysis on the middle range of concave points (Q3), since that is where the model will be uncertain. Check malignant recall at the chosen threshold, as the plan requires."
+    },
+    {
+      "finding": "Two columns get most of the way; all eight add a little more.",
+      "evidence": "Logistic regression with scaling, 5-fold CV on train only, for orientation: concave_points + radius AUC 0.980 (SE 0.0044); all 8 columns AUC 0.987 (SE 0.0024). The gap is 0.007, which is about 1.4 SE of the 2-column model, so it is not clear-cut. This was one quick check with a single seed and is not the model comparison.",
+      "action": "In the model bake-off, include a small logistic regression as the simple model. Expect the one-standard-error rule to favour the simple model if a complex model gains less than the fold SE."
+    },
+    {
+      "finding": "Exact zeros in concavity and concave points are real, all benign, but a small group.",
+      "evidence": "13 rows have 0 in both mean_concavity and mean_concave_points (the counts are the same in both columns). All 13 are benign (100%, n=13, below the 30-row threshold, so this is a hint only).",
+      "action": "Do not impute or drop the zeros. Leave them as measurements. A log transform of these two columns needs log1p or a small offset."
+    },
+    {
+      "finding": "Area, compactness, concavity and concave points are right-skewed. Log makes area roughly symmetric.",
+      "evidence": "Skew: area 1.69, concavity 1.37, compactness 1.25, concave_points 1.21, radius 0.97, perimeter 1.02. Skew of log(area) 0.31.",
+      "action": "Use a log or power transform for the skewed columns, fitted inside the CV pipeline for linear models. Tree models do not need it."
+    }
+  ],
+  "feature_ideas": [
+    {
+      "idea": "log(mean_area) or log1p of the skewed shape columns",
+      "why": "Reduces skew from 1.69 to 0.31 for area. Helps linear models and distance-based models.",
+      "row_safe": true
+    },
+    {
+      "idea": "mean_concave_points / mean_concavity ratio (share of concavity that is made of concave points)",
+      "why": "An untested idea about shape. The two are correlated at 0.93, so the ratio might separate rows the single columns do not. It needs a guard for concavity = 0 (13 rows). It must be tested in CV, with no promise that it helps.",
+      "row_safe": true
+    },
+    {
+      "idea": "mean_perimeter**2 / mean_area (a compactness-like roundness measure from the same row)",
+      "why": "Radius, perimeter and area are near-collinear, so a ratio of them removes the size signal and keeps shape. This idea comes from geometry, not from remembered results on this dataset. Test it in CV.",
+      "row_safe": true
+    }
+  ],
+  "cuts_checked": 60
+}

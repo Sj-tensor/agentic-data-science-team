@@ -1,0 +1,9 @@
+{
+  "primary_metric": "roc_auc",
+  "candidates": [
+    {"name": "logit_c1", "estimator": "logistic_regression", "params": {"C": 1.0}, "why": "Simple, regularised baseline; features are collinear and rows few."},
+    {"name": "logit_c0.1", "estimator": "logistic_regression", "params": {"C": 0.1}, "why": "Stronger shrinkage for collinear columns."},
+    {"name": "rf_300", "estimator": "random_forest", "params": {"n_estimators": 300, "min_samples_leaf": 3}, "why": "Nonlinear check; leaf size limits memorising."},
+    {"name": "hgb_small", "estimator": "hist_gradient_boosting", "params": {"max_depth": 3, "learning_rate": 0.05, "max_iter": 150}, "why": "Shallow boosting as a nonlinear alternative."}
+  ]
+}

@@ -1,0 +1,13 @@
+[project]
+name = "agentic-data-science-team"
+version = "1.0.0"
+description = "A multi-agent data science team with SKILL.md skills and anti-reward-hacking gates"
+requires-python = ">=3.12"
+dependencies = ["numpy", "pandas", "scikit-learn>=1.9,<1.10", "matplotlib", "joblib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

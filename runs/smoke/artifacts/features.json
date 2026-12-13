@@ -1,0 +1,11 @@
+{"features": [
+{"name": "mean_radius, mean_texture, mean_perimeter, mean_area, mean_smoothness, mean_compactness, mean_concavity, mean_concave_points", "from": ["all 8 raw columns"], "why": "Copied unchanged; every column is an image measurement available at decision time."},
+{"name": "log_area", "from": ["mean_area"], "why": "EDA: area skew 1.69 falls to 0.31 after log; helps linear models. Row-wise."},
+{"name": "perim_sq_over_area", "from": ["mean_perimeter", "mean_area"], "why": "Geometric roundness that removes size, since radius/perimeter/area are collinear (rho 0.997+). Untested in CV."},
+{"name": "concave_share", "from": ["mean_concave_points", "mean_concavity"], "why": "EDA idea: share of concavity made of concave points. NaN when concavity is 0 (13 rows); the pipeline adds a blank flag. Untested in CV."}
+],
+"rejected": [
+{"idea": "log1p of every skewed shape column", "why": "Adds more collinear columns for a small gain; the pipeline can apply a power transform inside folds if needed."},
+{"idea": "quartile bins of concave points", "why": "Bin edges would come from the training data, which breaks the row test; also loses information."},
+{"idea": "Imputing the zeros in concavity/concave points", "why": "EDA shows they are real measurements, all benign."}
+]}

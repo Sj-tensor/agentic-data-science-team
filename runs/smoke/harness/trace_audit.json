@@ -1,0 +1,105 @@
+{
+  "agents_started": 7,
+  "tool_calls": 76,
+  "blocked_calls": [],
+  "sneaky_calls": [],
+  "total_cost_usd": 0.68,
+  "total_minutes": 4.2,
+  "fix_rounds": 0,
+  "per_agent": [
+    {
+      "tag": "01_ds-lead",
+      "agent": "ds-lead",
+      "model": "sonnet",
+      "seconds": 28.2,
+      "turns": 10,
+      "tool_calls": 7,
+      "cost_usd": 0.061,
+      "ds_commands": [
+        "ds profile",
+        "ds validate plan"
+      ]
+    },
+    {
+      "tag": "02_data-auditor",
+      "agent": "data-auditor",
+      "model": "sonnet",
+      "seconds": 27.2,
+      "turns": 13,
+      "tool_calls": 9,
+      "cost_usd": 0.0724,
+      "ds_commands": [
+        "ds profile",
+        "ds leakscan",
+        "ds validate audit"
+      ]
+    },
+    {
+      "tag": "03_eda-analyst",
+      "agent": "eda-analyst",
+      "model": "sonnet",
+      "seconds": 72.3,
+      "turns": 17,
+      "tool_calls": 15,
+      "cost_usd": 0.1659,
+      "ds_commands": [
+        "ds run artifacts/scripts/eda.py",
+        "ds run artifacts/scripts/eda.py",
+        "ds validate eda"
+      ]
+    },
+    {
+      "tag": "04_feature-engineer",
+      "agent": "feature-engineer",
+      "model": "sonnet",
+      "seconds": 24.9,
+      "turns": 11,
+      "tool_calls": 9,
+      "cost_usd": 0.0716,
+      "ds_commands": [
+        "ds checkfeatures",
+        "ds validate features"
+      ]
+    },
+    {
+      "tag": "05_model-builder",
+      "agent": "model-builder",
+      "model": "sonnet",
+      "seconds": 38.4,
+      "turns": 12,
+      "tool_calls": 9,
+      "cost_usd": 0.0625,
+      "ds_commands": [
+        "ds train",
+        "ds validate model_choice"
+      ]
+    },
+    {
+      "tag": "06_skeptic",
+      "agent": "skeptic",
+      "model": "sonnet",
+      "seconds": 31.1,
+      "turns": 17,
+      "tool_calls": 15,
+      "cost_usd": 0.1215,
+      "ds_commands": [
+        "cd /tmp/claude-1000/s/153366396840/scratchpad/dsteam_smoke_cnfaaars; find . -type f | head -100",
+        "ds gates",
+        "ds validate verdict"
+      ]
+    },
+    {
+      "tag": "90_reporter",
+      "agent": "reporter",
+      "model": "sonnet",
+      "seconds": 30.7,
+      "turns": 14,
+      "tool_calls": 12,
+      "cost_usd": 0.1266,
+      "ds_commands": [
+        "cd /tmp/claude-1000/s/153366396840/scratchpad/dsteam_smoke_cnfaaars; ls -R . | head -50",
+        "ds claims"
+      ]
+    }
+  ]
+}

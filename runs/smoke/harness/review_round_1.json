@@ -1,0 +1,67 @@
+{
+  "verdict": {
+    "verdict": "go",
+    "checks": [
+      {
+        "check": "ds gates",
+        "result": "ok",
+        "evidence": "13 pass, 2 warn, 0 fail; ledger shows 4 settings tried"
+      },
+      {
+        "check": "leakage on every kept column",
+        "result": "ok",
+        "evidence": "All 8 columns are image measurements available at decision time (card.json schema, audit.json). No ID or group column. Missingness AUC is 0.5 for all (leakscan.json). Highest single-column AUC is 0.9615, which is strong but plausible for shape measurements. Shuffled-label AUC is 0.5033."
+      },
+      {
+        "check": "features.py line by line",
+        "result": "ok",
+        "evidence": "Every feature is row-wise: log_area, perim_sq_over_area, concave_share. Zero or negative denominators become NaN through .where(). No fitted statistics. The code matches features.json. Gate features_are_row_safe passes."
+      },
+      {
+        "check": "choice vs baselines and SE",
+        "result": "ok",
+        "evidence": "logit_c1 CV AUC 0.9887 (SE 0.0029) vs majority 0.5 and raw logistic 0.9869. All 4 candidates are within 1 SE and the simplest was chosen. Train-minus-CV gap is 0.0026 for the chosen model. Only 4 settings were tried."
+      },
+      {
+        "check": "too-good-to-be-true warning",
+        "result": "ok",
+        "evidence": "AUC 0.989 is explained by strong shape signal in a small, easy problem. The shuffle test is 0.50, there is no leak path, and the raw logistic reaches 0.9869 with no engineering."
+      },
+      {
+        "check": "malignant recall at threshold",
+        "result": "ok",
+        "evidence": "cv_results.json logit_c1: specificity (malignant recall) 0.9118 at threshold 0.49, taken from train OOF. This is lower than benign recall (0.9649)."
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "The success rule in plan.json requires beating the simple baseline by more than 1 SE. It does not: the gain is 0.0018 AUC against an SE of about 0.003. The engineered features add nothing measurable.",
+        "evidence": "cv_results.json: 0.9887 vs 0.9869; gate beats_simple_baseline is WARN",
+        "fix": "The report must say that the model is no better than raw logistic regression. It must not claim the features helped."
+      },
+      {
+        "severity": "minor",
+        "owner": "feature-engineer",
+        "finding": "perim_sq_over_area and concave_share were never tested on their own (no ablation). concave_share is NaN for 13 rows and relies on the pipeline to impute and flag it.",
+        "evidence": "features.json says 'Untested in CV'",
+        "fix": "Report them as untested. An ablation is optional."
+      },
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "model_choice.json says malignant recall was not checked, but cv_results.json has it (specificity 0.91). The missing patient id means a group leak cannot be ruled out.",
+        "evidence": "model_choice.json what_did_not_help; card.json group_key null",
+        "fix": "The report should quote the 0.91 malignant recall. It should also state the group-leak caveat and that the hold-out gap rule is 2 SE (about 0.006)."
+      }
+    ],
+    "summary": "All hard gates pass. The features are row-safe, no column is a leak, and the choice follows the one-SE rule with a small overfit gap and a shuffle test at 0.50. The two warnings are explained. The model is no better than the raw logistic baseline, and the report should say so. The hold-out may be opened."
+  },
+  "gate_count": {
+    "pass": 13,
+    "warn": 2,
+    "fail": 0
+  },
+  "failed_gates": []
+}

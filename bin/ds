@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# The only shell command that agents may use. It starts inside a locked sandbox.
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+PYTHONPATH="$ROOT" exec "$ROOT/.venv/bin/python" -P -m dsteam.sandbox "$@"
