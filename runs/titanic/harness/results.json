@@ -1,0 +1,258 @@
+{
+  "chosen_name": "logit_c1",
+  "estimator": "logistic_regression",
+  "params": {
+    "C": 1.0
+  },
+  "rows_train": 1047,
+  "rows_holdout": 262,
+  "bootstrap_samples": 1000,
+  "holdout": {
+    "chosen": {
+      "threshold": 0.38,
+      "metrics": {
+        "roc_auc": 0.8369,
+        "pr_auc": 0.8398,
+        "log_loss": 0.4347,
+        "brier": 0.1373,
+        "accuracy": 0.7939,
+        "balanced_accuracy": 0.7855,
+        "precision": 0.7212,
+        "recall": 0.75,
+        "specificity": 0.821,
+        "f1": 0.7353
+      },
+      "ci95": {
+        "roc_auc": [
+          0.7745,
+          0.8883
+        ],
+        "pr_auc": [
+          0.7805,
+          0.8924
+        ],
+        "f1": [
+          0.6628,
+          0.8018
+        ],
+        "balanced_accuracy": [
+          0.7305,
+          0.8373
+        ],
+        "accuracy": [
+          0.7443,
+          0.8397
+        ],
+        "brier": [
+          0.1122,
+          0.1659
+        ]
+      }
+    },
+    "baseline_raw_logistic": {
+      "threshold": 0.5,
+      "metrics": {
+        "roc_auc": 0.8309,
+        "pr_auc": 0.8312,
+        "log_loss": 0.466,
+        "brier": 0.1486,
+        "accuracy": 0.7939,
+        "balanced_accuracy": 0.7759,
+        "precision": 0.7447,
+        "recall": 0.7,
+        "specificity": 0.8519,
+        "f1": 0.7216
+      },
+      "ci95": {
+        "roc_auc": [
+          0.7719,
+          0.8847
+        ],
+        "pr_auc": [
+          0.7696,
+          0.8854
+        ],
+        "f1": [
+          0.6439,
+          0.7914
+        ],
+        "balanced_accuracy": [
+          0.7203,
+          0.8291
+        ],
+        "accuracy": [
+          0.7405,
+          0.8473
+        ],
+        "brier": [
+          0.1218,
+          0.1755
+        ]
+      }
+    },
+    "baseline_majority": {
+      "threshold": 0.5,
+      "metrics": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.3817,
+        "log_loss": 0.6649,
+        "brier": 0.236,
+        "accuracy": 0.6183,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0
+      },
+      "ci95": {
+        "roc_auc": [
+          0.5,
+          0.5
+        ],
+        "pr_auc": [
+          0.3281,
+          0.4389
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "accuracy": [
+          0.5611,
+          0.6719
+        ],
+        "brier": [
+          0.2234,
+          0.2495
+        ]
+      }
+    }
+  },
+  "auc_gain_over_raw_logistic": {
+    "gain": 0.006,
+    "ci95": [
+      -0.0251,
+      0.0358
+    ],
+    "clearly_better": false
+  },
+  "cv_vs_holdout": {
+    "cv_roc_auc": 0.8614,
+    "holdout_roc_auc": 0.8369,
+    "holdout_minus_cv": -0.0245,
+    "cv_inside_holdout_ci": true
+  },
+  "confusion_matrix": {
+    "tn": 133,
+    "fp": 29,
+    "fn": 25,
+    "tp": 75
+  },
+  "slices": [
+    {
+      "column": "sex",
+      "value": "female",
+      "rows": 91,
+      "positive_rate": 0.7253,
+      "predicted_positive_rate": 0.9121,
+      "accuracy": 0.7912,
+      "roc_auc": 0.9097,
+      "recall": 0.9848,
+      "false_positive_rate": 0.72
+    },
+    {
+      "column": "sex",
+      "value": "male",
+      "rows": 171,
+      "positive_rate": 0.1988,
+      "predicted_positive_rate": 0.1228,
+      "accuracy": 0.7953,
+      "roc_auc": 0.6288,
+      "recall": 0.2941,
+      "false_positive_rate": 0.0803
+    },
+    {
+      "column": "pclass",
+      "value": "1",
+      "rows": 73,
+      "positive_rate": 0.5753,
+      "predicted_positive_rate": 0.6301,
+      "accuracy": 0.8082,
+      "roc_auc": 0.9255,
+      "recall": 0.881,
+      "false_positive_rate": 0.2903
+    },
+    {
+      "column": "pclass",
+      "value": "2",
+      "rows": 53,
+      "positive_rate": 0.4906,
+      "predicted_positive_rate": 0.4528,
+      "accuracy": 0.8868,
+      "roc_auc": 0.8932,
+      "recall": 0.8462,
+      "false_positive_rate": 0.0741
+    },
+    {
+      "column": "pclass",
+      "value": "3",
+      "rows": 136,
+      "positive_rate": 0.2353,
+      "predicted_positive_rate": 0.25,
+      "accuracy": 0.75,
+      "roc_auc": 0.6532,
+      "recall": 0.5,
+      "false_positive_rate": 0.1731
+    }
+  ],
+  "permutation_importance": [
+    {
+      "column": "sex",
+      "auc_drop": 0.0943
+    },
+    {
+      "column": "name",
+      "auc_drop": 0.0541
+    },
+    {
+      "column": "pclass",
+      "auc_drop": 0.0487
+    },
+    {
+      "column": "age",
+      "auc_drop": 0.0104
+    },
+    {
+      "column": "sibsp",
+      "auc_drop": 0.0092
+    },
+    {
+      "column": "parch",
+      "auc_drop": 0.0072
+    },
+    {
+      "column": "embarked",
+      "auc_drop": 0.0039
+    },
+    {
+      "column": "ticket",
+      "auc_drop": 0.0
+    },
+    {
+      "column": "home.dest",
+      "auc_drop": 0.0
+    },
+    {
+      "column": "cabin",
+      "auc_drop": 0.0
+    },
+    {
+      "column": "fare",
+      "auc_drop": -0.0039
+    }
+  ]
+}

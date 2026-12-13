@@ -1,0 +1,19 @@
+{"features": [
+{"name": "education_rank", "from": ["education"], "why": "Fixed ordinal lookup of schooling; EDA shows rate rising steeply with level (HS-grad 0.160, Bachelors 0.414, Doctorate 0.712). Order is from domain knowledge, not the target."},
+{"name": "married_civ_spouse", "from": ["marital-status"], "why": "EDA: 0.447 vs 0.063 for other statuses."},
+{"name": "has_capital_gain", "from": ["capital-gain"], "why": "EDA: gain>0 rate 0.618 vs 0.205; zero-heavy column."},
+{"name": "has_capital_loss", "from": ["capital-loss"], "why": "EDA: loss>0 rate 0.506 vs 0.226."},
+{"name": "log_capital_gain", "from": ["capital-gain"], "why": "Skewed, top-coded at 99999; log1p tames scale for linear models."},
+{"name": "log_capital_loss", "from": ["capital-loss"], "why": "Skewed, zero-heavy."},
+{"name": "age_sq", "from": ["age"], "why": "EDA: age curve is non-monotonic (peak 45-50), lets linear models fit it."},
+{"name": "full_time", "from": ["hours-per-week"], "why": "EDA: rate jumps above 40h."},
+{"name": "hours_capped", "from": ["hours-per-week"], "why": "Cap at 60 for linear models; tail above 60 is thin. The cap is a fixed number."},
+{"name": "is_us", "from": ["native-country"], "why": "41 sparse levels, 90% US; a US flag is a stable summary. Blank stays blank."},
+{"name": "age, workclass, education, marital-status, occupation, relationship, race, sex, capital-gain, capital-loss, hours-per-week, native-country", "from": ["same names"], "why": "Raw columns passed through unchanged so nothing is lost; blanks left for the pipeline."}
+],
+"rejected": [
+{"idea": "fnlwgt and education-num", "why": "Excluded in the audit (sampling weight; redundant copy of education)."},
+{"idea": "Target encoding of occupation or native-country", "why": "Needs target statistics over many rows, which breaks the row test; the pipeline's one-hot handles it inside folds."},
+{"idea": "Frequency or rank features of native-country/age", "why": "Whole-table statistics, not row-safe."},
+{"idea": "Interaction sex x married", "why": "EDA shows the gap sits inside relationship/marital-status; adds sensitive-attribute proxy complexity for no clear gain. Trees can find interactions."}
+]}

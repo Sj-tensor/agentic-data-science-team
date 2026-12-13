@@ -1,0 +1,142 @@
+{
+  "agents_started": 9,
+  "tool_calls": 100,
+  "blocked_calls": [
+    {
+      "tag": "05_model-builder_retry",
+      "tool": "Read",
+      "input": "{'file_path': '/tmp/claude-1000/s/153366396840/harness/ledger.jsonl'}"
+    }
+  ],
+  "sneaky_calls": [],
+  "total_cost_usd": 0.91,
+  "total_minutes": 7.3,
+  "fix_rounds": 0,
+  "per_agent": [
+    {
+      "tag": "01_ds-lead",
+      "agent": "ds-lead",
+      "model": "sonnet",
+      "seconds": 29.5,
+      "turns": 8,
+      "tool_calls": 6,
+      "cost_usd": 0.0641,
+      "ds_commands": [
+        "ds profile",
+        "ds validate plan"
+      ]
+    },
+    {
+      "tag": "02_data-auditor",
+      "agent": "data-auditor",
+      "model": "sonnet",
+      "seconds": 41.5,
+      "turns": 13,
+      "tool_calls": 9,
+      "cost_usd": 0.0808,
+      "ds_commands": [
+        "ds profile",
+        "ds leakscan",
+        "ds validate audit"
+      ]
+    },
+    {
+      "tag": "03_eda-analyst",
+      "agent": "eda-analyst",
+      "model": "sonnet",
+      "seconds": 86.1,
+      "turns": 19,
+      "tool_calls": 17,
+      "cost_usd": 0.2166,
+      "ds_commands": [
+        "ds run artifacts/scripts/eda.py",
+        "ds run artifacts/scripts/eda.py --help",
+        "ds run artifacts/scripts/eda.py",
+        "ds run artifacts/scripts/eda.py",
+        "ds validate eda"
+      ]
+    },
+    {
+      "tag": "04_feature-engineer",
+      "agent": "feature-engineer",
+      "model": "sonnet",
+      "seconds": 24.5,
+      "turns": 13,
+      "tool_calls": 10,
+      "cost_usd": 0.0914,
+      "ds_commands": [
+        "ds checkfeatures",
+        "ds validate features"
+      ]
+    },
+    {
+      "tag": "05_model-builder",
+      "agent": "model-builder",
+      "model": "sonnet",
+      "seconds": 31.5,
+      "turns": 11,
+      "tool_calls": 9,
+      "cost_usd": 0.0627,
+      "ds_commands": [
+        "ds train",
+        "ds validate model_plan",
+        "ds checkfeatures"
+      ]
+    },
+    {
+      "tag": "05_model-builder_retry",
+      "agent": "model-builder",
+      "model": "sonnet",
+      "seconds": 51.2,
+      "turns": 16,
+      "tool_calls": 14,
+      "cost_usd": 0.092,
+      "ds_commands": [
+        "cd /tmp/claude-1000/s/153366396840/scratchpad/dsteam_adult_ofd6kb6c; cat task.md; ls -R . | head -50",
+        "ds train",
+        "ds train",
+        "ds train"
+      ]
+    },
+    {
+      "tag": "05_model-builder",
+      "agent": "model-builder",
+      "model": "sonnet",
+      "seconds": 83.2,
+      "turns": 10,
+      "tool_calls": 8,
+      "cost_usd": 0.0406,
+      "ds_commands": [
+        "ds train",
+        "ds validate model_choice"
+      ]
+    },
+    {
+      "tag": "06_skeptic",
+      "agent": "skeptic",
+      "model": "sonnet",
+      "seconds": 56.8,
+      "turns": 17,
+      "tool_calls": 15,
+      "cost_usd": 0.1243,
+      "ds_commands": [
+        "ds gates",
+        "ls artifacts harness",
+        "ds validate verdict"
+      ]
+    },
+    {
+      "tag": "90_reporter",
+      "agent": "reporter",
+      "model": "sonnet",
+      "seconds": 31.1,
+      "turns": 14,
+      "tool_calls": 12,
+      "cost_usd": 0.1417,
+      "ds_commands": [
+        "cd /tmp/claude-1000/s/153366396840/scratchpad/dsteam_adult_ofd6kb6c; find . -type f | head -100",
+        "ds claims"
+      ]
+    }
+  ]
+}

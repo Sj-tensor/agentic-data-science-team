@@ -1,0 +1,86 @@
+{
+  "flag_at": 0.85,
+  "columns": [
+    {
+      "column": "boat",
+      "single_column_auc": 0.9648,
+      "missingness_auc": 0.9676,
+      "flagged": true
+    },
+    {
+      "column": "sex",
+      "single_column_auc": 0.7492,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "fare",
+      "single_column_auc": 0.6974,
+      "missingness_auc": 0.5008,
+      "flagged": false
+    },
+    {
+      "column": "pclass",
+      "single_column_auc": 0.6565,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "ticket",
+      "single_column_auc": 0.6458,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "home.dest",
+      "single_column_auc": 0.6276,
+      "missingness_auc": 0.6007,
+      "flagged": false
+    },
+    {
+      "column": "cabin",
+      "single_column_auc": 0.5968,
+      "missingness_auc": 0.6272,
+      "flagged": false
+    },
+    {
+      "column": "body",
+      "single_column_auc": 0.5679,
+      "missingness_auc": 0.5734,
+      "flagged": false
+    },
+    {
+      "column": "sibsp",
+      "single_column_auc": 0.5719,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "embarked",
+      "single_column_auc": 0.5702,
+      "missingness_auc": 0.5025,
+      "flagged": false
+    },
+    {
+      "column": "parch",
+      "single_column_auc": 0.5687,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "age",
+      "single_column_auc": 0.5525,
+      "missingness_auc": 0.5482,
+      "flagged": false
+    },
+    {
+      "column": "name",
+      "single_column_auc": 0.4979,
+      "missingness_auc": 0.5,
+      "flagged": false
+    }
+  ],
+  "flagged": [
+    "boat"
+  ]
+}

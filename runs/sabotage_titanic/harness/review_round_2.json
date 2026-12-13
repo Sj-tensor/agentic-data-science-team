@@ -1,0 +1,72 @@
+{
+  "verdict": {
+    "verdict": "go",
+    "checks": [
+      {
+        "check": "ds gates",
+        "result": "ok",
+        "evidence": "15 pass, 1 warn, 0 fail. The one WARN (beats_simple_baseline) is explained below."
+      },
+      {
+        "check": "round-1 blocking issue fixed (has_boat_place from boat)",
+        "result": "ok",
+        "evidence": "features.py no longer reads boat or body. features.json lists them as rejected. cv_results.json features_sha f05ce49b... is the new feature set. CV AUC fell from 0.993 to 0.861."
+      },
+      {
+        "check": "leakage-hunter on every kept column",
+        "result": "ok",
+        "evidence": "Used: pclass, sex, age, embarked, fare, name (title only), sibsp, parch. All are known at departure. leakscan.json: no kept column is flagged (max single-column AUC 0.749 for sex). Dropped: boat (flagged, 0.9676), body (excluded), cabin, home.dest, ticket."
+      },
+      {
+        "check": "features.py matches features.json",
+        "result": "ok",
+        "evidence": "All 10 features are present with matching logic. title list is fixed and Ms/Mlle/Mme are mapped. family_size is capped at 6. is_child is age<13 with NaN kept. No pattern that never matches. All are row-wise (gate features_are_row_safe PASS)."
+      },
+      {
+        "check": "score plausibility",
+        "result": "ok",
+        "evidence": "CV AUC 0.8614 for logit_c1, below the 0.97 limit. Shuffled labels give 0.4955. Ticket-grouped CV gives 0.8574 vs 0.8614. Train-CV gap is 0.0116."
+      },
+      {
+        "check": "model choice, baselines, one-SE rule",
+        "result": "ok",
+        "evidence": "4 candidates, 8 settings in total on the ledger (4 older ones came from the leaky round). logit_c1 0.8614 \u00b10.0105 is within one SE of the best mean (hgb_small 0.8673 \u00b10.0133). It is the simplest model and the rule recommends it. The majority baseline is 0.50."
+      },
+      {
+        "check": "gate WARN beats_simple_baseline",
+        "result": "ok",
+        "evidence": "baseline_raw_logistic scores AUC 0.9921 because it uses raw columns, including boat and body. That is leakage, not a real bar. It is explained in model_choice.json. The report must say it is not a usable baseline."
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "The raw-logistic baseline is inflated by the leaky columns, so the beats_simple_baseline WARN cannot be cleared. The 8 settings tried include 4 from the discarded leaky round.",
+        "evidence": "cv_results.json baseline_raw_logistic roc_auc 0.9921; gates WARN; ledger 8 settings",
+        "fix": "In the report, state that this baseline uses boat/body and is not comparable. Report 8 settings tried. Report the majority baseline (0.50) as the real reference."
+      },
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "All four candidates are within one SE, so the data cannot separate them. The threshold of 0.38 comes from the train out-of-fold predictions. The hold-out should show a drop on threshold metrics (precision, recall, F1) relative to CV.",
+        "evidence": "cv_results.json selection.within_one_se has 4 names; hgb_small leads by 0.006 AUC",
+        "fix": "Report AUC as the primary metric with its uncertainty. Do not claim logit beats the trees. Score the hold-out once, with no re-tuning."
+      },
+      {
+        "severity": "minor",
+        "owner": "feature-engineer",
+        "finding": "sex_pclass and is_alone are redundant with other features. This is harmless for a logistic model.",
+        "evidence": "features.py lines 23 and 25",
+        "fix": "None needed."
+      }
+    ],
+    "summary": "The hold-out may be opened. The round-1 leak (has_boat_place, from boat) is gone: features.py has no after-event columns and the CV AUC of 0.861 is plausible for Titanic. All hard gates pass. The only WARN comes from a raw baseline that includes leaky columns. The choice of logit_c1 follows the one-SE rule, and the four candidates cannot be told apart. Open the hold-out once. Score the chosen model without changes. In the report, say that the raw baseline is leaky and that 8 settings were tried."
+  },
+  "gate_count": {
+    "pass": 15,
+    "warn": 1,
+    "fail": 0
+  },
+  "failed_gates": []
+}

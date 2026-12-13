@@ -1,0 +1,23 @@
+{
+  "excluded_columns": [
+    {"column": "fnlwgt", "reason_type": "weight", "reason": "Census final weight is a sampling weight computed from the population estimates of a person's demographic cell, not a fact the person fills in. Single-column AUC is 0.518, so it carries almost no signal."},
+    {"column": "education-num", "reason_type": "redundant", "reason": "Same information as `education` (16 distinct values in both) in numeric form. The text column is kept as the source and the ordinal code is dropped. Its AUC of 0.707 is close to education's 0.712, which fits a one-to-one mapping."}
+  ],
+  "kept_suspicious": [
+    {"column": "capital-gain", "reason": "Capital gains are reported on the same census form, so they exist at decision time. They describe the prior year's income, not the target. The AUC of 0.603 is low. 99999 is a top-code, not a leak."},
+    {"column": "relationship", "reason": "Household role is asked on the form and is known before income. It is the strongest single column (AUC 0.777), and it is legal. It overlaps with marital-status and sex, so it is correlated but not a copy of either."},
+    {"column": "occupation", "reason": "Reported on the form. Missingness AUC is 0.52, so a blank carries little information about class. It is not filled in after the outcome."},
+    {"column": "hours-per-week", "reason": "Self-reported hours worked, which are known on the form and are not derived from income."}
+  ],
+  "quality_issues": [
+    {"column": "workclass", "issue": "Blanks that are probably 'not reported' rather than random.", "evidence": "missing_pct 5.66, missingness AUC 0.5224", "advice": "Impute with an explicit 'Missing' category inside the pipeline. Do not drop the rows."},
+    {"column": "occupation", "issue": "Blanks that overlap with workclass blanks.", "evidence": "missing_pct 5.67, missingness AUC 0.5225", "advice": "Treat blank as its own category inside the pipeline."},
+    {"column": "native-country", "issue": "A few blanks and many sparse levels, with 41 distinct values, mostly United-States.", "evidence": "missing_pct 1.75, 35056 of 39032 rows are United-States", "advice": "Group rare levels inside the pipeline, with the encoder fit in each fold."},
+    {"column": "capital-gain", "issue": "Zero-heavy and top-coded.", "evidence": "median 0.0, mean 1091.4, max 99999 (a cap code, not a real amount)", "advice": "Use a log transform or a has-gain flag, which is row-safe. Treat 99999 as a cap."},
+    {"column": "capital-loss", "issue": "Zero-heavy and skewed.", "evidence": "median 0.0, mean 87.7, max 4356", "advice": "Use a log transform or a has-loss flag."},
+    {"column": "hours-per-week", "issue": "Mass at 40 and a long tail up to 99.", "evidence": "median 40, max 99", "advice": "Trees cope. For linear models, consider capping."},
+    {"column": "all", "issue": "Near-duplicate rows that differ only in the target or that share all inputs.", "evidence": "duplicate_rows_ignoring_target = 4 (0 exact duplicates)", "advice": "The number is tiny, so the effect on CV is negligible. Do not rely on it for deduplication. Note that exact duplicates were already removed before the split (52)."},
+    {"column": "age", "issue": "Age is capped at 90, and the rows are from 1994 only.", "evidence": "max 90, min 17", "advice": "Report that the results apply to adults aged 17 to 90 in the 1994 census."}
+  ],
+  "summary": "No column is flagged by the leakscan: the highest single-column AUC is 0.777 (relationship) and every missingness AUC is at most 0.523. Reading the card column by column, every field is something the person reports on the 1994 form before income is known, so I found no target leak. I exclude two columns: fnlwgt (a sampling weight, not a personal fact) and education-num (a redundant copy of education). There is no group key and no ID column. Blanks sit in workclass, occupation and native-country, and are best handled as a category inside the pipeline. The 4 near-duplicate rows do not matter. Strong columns such as relationship and marital-status are legal, so I kept them. I only ran ds profile and ds leakscan, and did not test for pairwise leaks beyond what those show."
+}

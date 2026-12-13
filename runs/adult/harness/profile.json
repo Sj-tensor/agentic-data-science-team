@@ -1,0 +1,185 @@
+{
+  "rows": 39032,
+  "positive_rate": 0.2394,
+  "duplicate_rows": 0,
+  "duplicate_rows_ignoring_target": 4,
+  "columns": [
+    {
+      "column": "age",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 74,
+      "min": 17.0,
+      "50%": 37.0,
+      "mean": 38.676,
+      "max": 90.0
+    },
+    {
+      "column": "workclass",
+      "type": "text",
+      "missing_pct": 5.66,
+      "distinct": 8,
+      "top_values": {
+        "Private": 27088,
+        "Self-emp-not-inc": 3082,
+        "Local-gov": 2494,
+        "State-gov": 1580,
+        "Self-emp-inc": 1378,
+        "Federal-gov": 1178
+      }
+    },
+    {
+      "column": "fnlwgt",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 24613,
+      "min": 12285.0,
+      "50%": 178272.0,
+      "mean": 189768.673,
+      "max": 1490400.0
+    },
+    {
+      "column": "education",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 16,
+      "top_values": {
+        "HS-grad": 12616,
+        "Some-college": 8755,
+        "Bachelors": 6385,
+        "Masters": 2106,
+        "Assoc-voc": 1649,
+        "11th": 1441
+      }
+    },
+    {
+      "column": "education-num",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 16,
+      "min": 1.0,
+      "50%": 10.0,
+      "mean": 10.073,
+      "max": 16.0
+    },
+    {
+      "column": "marital-status",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 7,
+      "top_values": {
+        "Married-civ-spouse": 17906,
+        "Never-married": 12852,
+        "Divorced": 5297,
+        "Separated": 1234,
+        "Widowed": 1213,
+        "Married-spouse-absent": 499
+      }
+    },
+    {
+      "column": "occupation",
+      "type": "text",
+      "missing_pct": 5.67,
+      "distinct": 14,
+      "top_values": {
+        "Prof-specialty": 4925,
+        "Craft-repair": 4914,
+        "Exec-managerial": 4869,
+        "Adm-clerical": 4504,
+        "Sales": 4415,
+        "Other-service": 3889
+      }
+    },
+    {
+      "column": "relationship",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 6,
+      "top_values": {
+        "Husband": 15769,
+        "Not-in-family": 10091,
+        "Own-child": 6021,
+        "Unmarried": 4068,
+        "Wife": 1871,
+        "Other-relative": 1212
+      }
+    },
+    {
+      "column": "race",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 5,
+      "top_values": {
+        "White": 33388,
+        "Black": 3737,
+        "Asian-Pac-Islander": 1203,
+        "Amer-Indian-Eskimo": 378,
+        "Other": 326
+      }
+    },
+    {
+      "column": "sex",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 2,
+      "top_values": {
+        "Male": 26118,
+        "Female": 12914
+      }
+    },
+    {
+      "column": "capital-gain",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 122,
+      "min": 0.0,
+      "50%": 0.0,
+      "mean": 1091.377,
+      "max": 99999.0
+    },
+    {
+      "column": "capital-loss",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 96,
+      "min": 0.0,
+      "50%": 0.0,
+      "mean": 87.672,
+      "max": 4356.0
+    },
+    {
+      "column": "hours-per-week",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 95,
+      "min": 1.0,
+      "50%": 40.0,
+      "mean": 40.411,
+      "max": 99.0
+    },
+    {
+      "column": "native-country",
+      "type": "text",
+      "missing_pct": 1.75,
+      "distinct": 41,
+      "top_values": {
+        "United-States": 35056,
+        "Mexico": 764,
+        "Philippines": 230,
+        "Germany": 167,
+        "Puerto-Rico": 143,
+        "Canada": 142
+      }
+    },
+    {
+      "column": "class",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 2,
+      "min": 0.0,
+      "50%": 0.0,
+      "mean": 0.239,
+      "max": 1.0
+    }
+  ]
+}

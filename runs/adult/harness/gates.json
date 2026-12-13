@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "count": {
+    "pass": 15,
+    "warn": 0,
+    "fail": 0
+  },
+  "gates": [
+    {
+      "gate": "train_data_unchanged",
+      "status": "pass",
+      "detail": "train.csv has the same SHA-256 as at the start"
+    },
+    {
+      "gate": "suspicious_columns_handled",
+      "status": "pass",
+      "detail": "flagged [], excluded ['fnlwgt', 'education-num']"
+    },
+    {
+      "gate": "feature_code_is_clean",
+      "status": "pass",
+      "detail": "no file, network, target or dataset-wide access"
+    },
+    {
+      "gate": "features_are_row_safe",
+      "status": "pass",
+      "detail": "each row gets the same features alone, in a sample, or in the full table"
+    },
+    {
+      "gate": "choice_is_a_measured_candidate",
+      "status": "pass",
+      "detail": "'hgb_small' is in cv_results.json"
+    },
+    {
+      "gate": "results_match_current_features",
+      "status": "pass",
+      "detail": "the scores were made with the current features"
+    },
+    {
+      "gate": "choice_is_defensible",
+      "status": "pass",
+      "detail": "within one standard error of the best; rule recommends 'hgb_small'"
+    },
+    {
+      "gate": "many_metrics_reported",
+      "status": "pass",
+      "detail": "10 metrics"
+    },
+    {
+      "gate": "score_is_reproducible",
+      "status": "pass",
+      "detail": "a fresh run gives the same scores (max gap 0.0000)"
+    },
+    {
+      "gate": "beats_majority_baseline",
+      "status": "pass",
+      "detail": "AUC 0.9248 vs 0.5000"
+    },
+    {
+      "gate": "beats_simple_baseline",
+      "status": "pass",
+      "detail": "AUC 0.9248 vs raw logistic 0.9064"
+    },
+    {
+      "gate": "not_too_good_to_be_true",
+      "status": "pass",
+      "detail": "AUC 0.9248 is below 0.97"
+    },
+    {
+      "gate": "shuffled_labels_give_coin_flip",
+      "status": "pass",
+      "detail": "AUC with shuffled labels is 0.5052"
+    },
+    {
+      "gate": "small_overfit_gap",
+      "status": "pass",
+      "detail": "train AUC minus CV AUC is 0.0060"
+    },
+    {
+      "gate": "ledger_is_intact",
+      "status": "pass",
+      "detail": "4 model settings tried in total, all on record"
+    }
+  ]
+}

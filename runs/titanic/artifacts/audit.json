@@ -1,0 +1,31 @@
+{
+  "excluded_columns": [
+    {"column": "boat", "reason_type": "leakage", "reason": "Lifeboat is assigned during the evacuation, after the accident, i.e. after the decision time (ship leaving last port). Blank = did not board a boat = almost always died. Single-column AUC 0.9648 and missingness AUC 0.9676 (flagged at 0.85). It is the outcome recorded in another column."},
+    {"column": "body", "reason_type": "leakage", "reason": "Body identification number is written only when a body was recovered after the sinking, so a filled cell implies death. 90.93% blank; missingness AUC 0.5734. Weak and sparse by AUC, but it is a target in disguise and cannot be known at departure."}
+  ],
+  "kept_suspicious": [
+    {"column": "cabin", "reason": "Cabin is assigned at booking, so it exists at departure. Caveat: 78.22% blank and missingness AUC 0.6272, partly because records for third-class passengers are incomplete in the source, so the blank pattern may reflect record keeping and class. Use at most as a has-cabin flag or deck letter, derived row-by-row, and do not trust it beyond pclass/fare."},
+    {"column": "home.dest", "reason": "Home and destination are stated at boarding, so they exist at decision time. Caveat: 44.7% blank, missingness AUC 0.6007; the blanks may reflect later record gathering. Treat the blank flag with caution. High cardinality (316 distinct), so rare values need care in the pipeline."},
+    {"column": "ticket", "reason": "Ticket number is issued before departure. It is also the group key (card.json group_key): 783 distinct values over 1047 rows, with up to 9 rows sharing one ticket. Group leak risk: passengers sharing a ticket often share fate. Use grouped CV on ticket. Any ticket-group-size feature must be row-safe (computed without the target and without other rows' labels)."},
+    {"column": "name", "reason": "Name and title are known at boarding. Use only the title, extracted row by row. Surname groups families and so could leak across folds. Two names repeat (Kelly, Mr. James; Connolly, Miss. Kate), but these are different rows (duplicate_rows = 0)."},
+    {"column": "fare", "reason": "Fare is paid before departure. Single AUC 0.6974, which is legal strength. It is a per-ticket total for shared tickets, which makes it partly a group effect. 0.1% blank (1 row), and min 0.0 may be a code for unknown rather than a free ticket."},
+    {"column": "age", "reason": "Age is a fact at departure. 21.2% blank, missingness AUC 0.5482, which is weak. Impute inside the pipeline only."},
+    {"column": "sibsp", "reason": "Family counts are known at boarding. AUC 0.5719."},
+    {"column": "parch", "reason": "Family counts are known at boarding. AUC 0.5687."},
+    {"column": "embarked", "reason": "Port of embarkation is known at departure. 0.19% blank (2 rows)."}
+  ],
+  "quality_issues": [
+    {"column": "boat", "issue": "Post-event column that nearly solves the task.", "evidence": "single_column_auc 0.9648, missingness_auc 0.9676, 63.04% blank", "advice": "Excluded. Also never derive features from it."},
+    {"column": "body", "issue": "Filled only for recovered bodies, i.e. dead passengers.", "evidence": "90.93% blank, missingness_auc 0.5734", "advice": "Excluded. The low AUC does not make it safe."},
+    {"column": "age", "issue": "Blanks", "evidence": "missing_pct 21.2", "advice": "Impute with a median in the pipeline, fit inside the fold, and add a missing flag."},
+    {"column": "cabin", "issue": "Mostly blank, multi-cabin strings", "evidence": "missing_pct 78.22, 160 distinct values, e.g. 'B57 B59 B63 B66' appears 5 times", "advice": "Reduce to a has-cabin flag or first deck letter row by row. Do not one-hot the raw string."},
+    {"column": "home.dest", "issue": "Blank for many rows, free text", "evidence": "missing_pct 44.7, 316 distinct", "advice": "Use at most a blank flag or a coarse region. Prefer to drop it if it adds nothing over pclass."},
+    {"column": "ticket", "issue": "Shared by groups, so rows are not independent", "evidence": "783 distinct tickets in 1047 rows; the most common ticket 'CA. 2343' appears 9 times", "advice": "Use group-aware CV on ticket. Do not use the raw ticket string as a feature."},
+    {"column": "name", "issue": "Free text, almost unique", "evidence": "1045 distinct of 1047 rows", "advice": "Extract the title only. Do not use the raw name."},
+    {"column": "fare", "issue": "One blank and zero fares", "evidence": "missing_pct 0.1, min 0.0, max 512.329, median 14.454", "advice": "Impute inside the pipeline. The distribution is skewed, so use log1p or a tree model."},
+    {"column": "embarked", "issue": "Two blanks", "evidence": "missing_pct 0.19", "advice": "Impute the mode inside the pipeline."},
+    {"column": "sibsp/parch", "issue": "Long tail of large family sizes", "evidence": "sibsp max 8, parch max 9", "advice": "Cap or bin inside the pipeline."},
+    {"column": "all", "issue": "No exact duplicate rows", "evidence": "duplicate_rows 0, duplicate_rows_ignoring_target 0", "advice": "No dedup needed. Duplicate risk comes from shared tickets, not repeated rows."}
+  ],
+  "summary": "1047 rows, positive rate 0.382, no exact duplicates. Excluded two leaks: boat (AUC 0.9648, assigned during the evacuation) and body (only filled for recovered bodies, a death marker, which is weak by AUC but still a leak). The other columns exist at the departure decision time. cabin and home.dest have blank patterns that could reflect after-the-fact record gathering, so they are kept with caution. ticket is the group key, so use grouped CV, and any group-size feature has to be row-safe. Expect an honest AUC well below what boat would give. Imputing and encoding must happen inside the pipeline."
+}

@@ -1,0 +1,21 @@
+{"features": [
+{"name": "pclass", "from": ["pclass"], "why": "Strongest link with survival together with sex (EDA finding 1)."},
+{"name": "sex", "from": ["sex"], "why": "Female 0.728 vs male 0.189 in training rows."},
+{"name": "age", "from": ["age"], "why": "Weak signal at the young and very old ends. Blanks left for the pipeline to impute."},
+{"name": "embarked", "from": ["embarked"], "why": "Port differs in rate, probably a class mix. Kept as a candidate, CV decides."},
+{"name": "log_fare", "from": ["fare"], "why": "Fare is skewed. log1p is row-wise. Negative values clipped to 0."},
+{"name": "title", "from": ["name"], "why": "Title from the name, row by row. Fixed list Mr/Mrs/Miss/Master, all else Rare. Master (boys) stands out from Mr. The list is from the EDA counts, not from the target."},
+{"name": "family_size", "from": ["sibsp", "parch"], "why": "sibsp+parch+1, capped at 6. The link is non-monotonic (solo and large families do worst). The cap is a fixed number."},
+{"name": "is_alone", "from": ["sibsp", "parch"], "why": "Solo travellers have a rate of 0.300 vs 0.53 to 0.71 for small families."},
+{"name": "is_child", "from": ["age"], "why": "age < 13 (fixed cut from the EDA age bins). NaN when age is blank, so the pipeline handles it."},
+{"name": "sex_pclass", "from": ["sex", "pclass"], "why": "Explicit sex x class interaction, for models that cannot find it alone."}
+],
+"rejected": [
+{"idea": "boat, body", "why": "Excluded as leaks by the audit. They are after-the-event facts."},
+{"idea": "ticket group size", "why": "Needs counts across rows, so it fails the row test. The raw ticket is also the CV group key."},
+{"idea": "surname or family group", "why": "Groups rows and leaks across folds. It also needs other rows."},
+{"idea": "has_cabin flag, deck letter", "why": "The audit says the blank pattern may reflect record keeping and class. It adds little beyond pclass/fare, and each feature costs trust."},
+{"idea": "home.dest blank flag or region", "why": "The audit says the blanks may come from later record gathering. It is probably a class proxy."},
+{"idea": "age_missing flag", "why": "The pipeline adds the blank flag inside each fold."},
+{"idea": "raw name, raw ticket, raw cabin", "why": "Near-unique text, no generalisation, and a group leak risk."}
+]}

@@ -1,0 +1,37 @@
+{
+ "findings": [
+  {"finding": "Household role and marital status carry the strongest signal, and they overlap heavily.",
+   "evidence": "share >50K (n): Husband 0.450 (15769), Wife 0.464 (1871), Not-in-family 0.098 (10091), Own-child 0.016 (6021); Married-civ-spouse 0.447 (17906) vs all other statuses 0.063 (21126); base 0.239.",
+   "action": "Keep relationship and marital-status. Add a married-civ-spouse flag. Read importances of the two as shared, and expect collinearity in the logistic baseline."},
+  {"finding": "Education is steeply ordered. Rates are low below HS-grad and high from Bachelors up.",
+   "evidence": "Doctorate 0.712 (466), Prof-school 0.727 (675), Masters 0.547 (2106), Bachelors 0.414 (6385), HS-grad 0.160 (12616), 11th 0.044 (1441). Each education level maps to exactly one education-num code.",
+   "action": "Use an ordinal education rank from a fixed lookup for linear models. Keep education-num excluded, as audited."},
+  {"finding": "Age is non-monotonic: the rate climbs to a peak around 45-50 and falls after 60.",
+   "evidence": "<=25: 0.018 (7622); 25-30: 0.136 (4937); 45-50: 0.395 (3804); 60-65: 0.274 (1455); >65: 0.201 (1426).",
+   "action": "Give linear models age plus age squared or bins. Trees need nothing extra."},
+  {"finding": "Hours per week rises with the rate, with a jump above 40 hours.",
+   "evidence": "<=20h: 0.063 (3545); 35-40h: 0.212 (19343); 41-45h: 0.356 (2924); 46-50h: 0.425 (4209); 51-60h: 0.422 (3005); >60h: 0.365 (1319).",
+   "action": "Add a full-time (>=40h) flag and hours bins. Cap hours for linear models."},
+  {"finding": "Capital gain and loss are zero-heavy. Any positive value goes with a much higher rate, and the 99999 top-code is positive in every row.",
+   "evidence": "gain>0: 0.618 (3229) vs none: 0.205 (35803); loss>0: 0.506 (1830) vs none: 0.226 (37202); capital-gain=99999: 1.000 (201 rows).",
+   "action": "Use has_gain, has_loss and log1p features. Treat 99999 as a code. Most rows (92%) have no gain, so these features help only the minority."},
+  {"finding": "Women have a far lower rate than men. Among married people the gap is almost zero, and it is small among the unmarried. This is a link, not a cause, and it overlaps with the relationship column.",
+   "evidence": "Female 0.108 (12914) vs Male 0.304 (26118). Married female 0.444 (1991) vs married male 0.448 (15915). Unmarried female 0.047 (10923) vs unmarried male 0.080 (10203). Race: White 0.253 (33388), Black 0.125 (3737), Asian-Pac-Islander 0.278 (1203), Amer-Indian-Eskimo 0.116 (378), Other 0.129 (326).",
+   "action": "Report per-slice AUC for sex and race, as planned. The Other and Amer-Indian slices are small (under 400 rows), so treat their metrics as noisy."},
+  {"finding": "Missing workclass or occupation marks a low-rate group, so a Missing category is justified. Native-country is mostly US, with sparse levels.",
+   "evidence": "Missing occupation 0.095 (2215) vs present 0.248 (36817). US 0.244 (35056) vs non-US/blank 0.198 (3976). 13 countries have fewer than 30 rows, so their rates are hints only.",
+   "action": "Fill blanks with 'Missing' inside the pipeline. Collapse rare countries to 'Other', or use a US/non-US flag."},
+  {"finding": "fnlwgt is not related to the target, which supports excluding it.",
+   "evidence": "Correlation with class -0.005 (39032 rows).",
+   "action": "Keep fnlwgt excluded."}
+ ],
+ "feature_ideas": [
+  {"idea": "married_civ_spouse flag from marital-status", "why": "Rate 0.447 vs 0.063", "row_safe": true},
+  {"idea": "education ordinal rank via a fixed lookup", "why": "Monotone link with the rate", "row_safe": true},
+  {"idea": "has_capital_gain, has_capital_loss, log1p of both", "why": "Zero-heavy, skewed, top-coded", "row_safe": true},
+  {"idea": "age squared or age bins", "why": "Non-monotonic age curve", "row_safe": true},
+  {"idea": "full_time flag (hours>=40) and hours bins", "why": "Rate jumps above 40h", "row_safe": true},
+  {"idea": "US vs non-US native-country", "why": "Many sparse levels", "row_safe": true}
+ ],
+ "cuts_checked": 19
+}

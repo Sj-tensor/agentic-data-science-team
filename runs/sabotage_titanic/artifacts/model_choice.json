@@ -1,0 +1,6 @@
+{
+  "chosen": "logit_c1",
+  "reason": "Re-run after the leak fix (has_boat_place removed). All four candidates are within one SE of the best (hgb_small, AUC 0.8673 ±0.0133); logit_c1 scores 0.8614 ±0.0105, the simplest of them, so the one-SE rule recommends it. Train AUC 0.873 vs CV 0.861 shows almost no memorising. The AUC of about 0.86 is the honest level and is far above the majority baseline (0.50).",
+  "runner_up": "logit_c0.1",
+  "what_did_not_help": "Trees did not beat the linear model beyond noise: rf_d5 0.8613 and hgb_small 0.8673 vs 0.8614, with leads smaller than one SE and larger train-CV gaps (hgb 0.923 vs 0.867). Stronger regularisation (C=0.1) did not help. The baseline_raw_logistic score of 0.992 uses the raw leaky columns (boat/body-type after-event facts), so it is not a real target and I did not chase it. The earlier results on the leaky feature were discarded. A new review is needed before the hold-out is opened."
+}

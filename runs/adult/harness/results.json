@@ -1,0 +1,283 @@
+{
+  "chosen_name": "hgb_small",
+  "estimator": "hist_gradient_boosting",
+  "params": {
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "max_iter": 200
+  },
+  "rows_train": 39032,
+  "rows_holdout": 9758,
+  "bootstrap_samples": 1000,
+  "holdout": {
+    "chosen": {
+      "threshold": 0.39,
+      "metrics": {
+        "roc_auc": 0.9249,
+        "pr_auc": 0.8208,
+        "log_loss": 0.2845,
+        "brier": 0.0904,
+        "accuracy": 0.8651,
+        "balanced_accuracy": 0.8142,
+        "precision": 0.7191,
+        "recall": 0.7166,
+        "specificity": 0.9119,
+        "f1": 0.7178
+      },
+      "ci95": {
+        "roc_auc": [
+          0.9195,
+          0.9308
+        ],
+        "pr_auc": [
+          0.8075,
+          0.8342
+        ],
+        "f1": [
+          0.7027,
+          0.7328
+        ],
+        "balanced_accuracy": [
+          0.8047,
+          0.8247
+        ],
+        "accuracy": [
+          0.8583,
+          0.8723
+        ],
+        "brier": [
+          0.0867,
+          0.0937
+        ]
+      }
+    },
+    "baseline_raw_logistic": {
+      "threshold": 0.5,
+      "metrics": {
+        "roc_auc": 0.9052,
+        "pr_auc": 0.7635,
+        "log_loss": 0.3201,
+        "brier": 0.1029,
+        "accuracy": 0.8471,
+        "balanced_accuracy": 0.7588,
+        "precision": 0.7209,
+        "recall": 0.5895,
+        "specificity": 0.9282,
+        "f1": 0.6486
+      },
+      "ci95": {
+        "roc_auc": [
+          0.8987,
+          0.9115
+        ],
+        "pr_auc": [
+          0.748,
+          0.7804
+        ],
+        "f1": [
+          0.6317,
+          0.6656
+        ],
+        "balanced_accuracy": [
+          0.7481,
+          0.7696
+        ],
+        "accuracy": [
+          0.8398,
+          0.8546
+        ],
+        "brier": [
+          0.0989,
+          0.1064
+        ]
+      }
+    },
+    "baseline_majority": {
+      "threshold": 0.5,
+      "metrics": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.2394,
+        "log_loss": 0.5504,
+        "brier": 0.1821,
+        "accuracy": 0.7606,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0
+      },
+      "ci95": {
+        "roc_auc": [
+          0.5,
+          0.5
+        ],
+        "pr_auc": [
+          0.231,
+          0.2475
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "accuracy": [
+          0.7525,
+          0.769
+        ],
+        "brier": [
+          0.1777,
+          0.1863
+        ]
+      }
+    }
+  },
+  "auc_gain_over_raw_logistic": {
+    "gain": 0.0197,
+    "ci95": [
+      0.0169,
+      0.0226
+    ],
+    "clearly_better": true
+  },
+  "cv_vs_holdout": {
+    "cv_roc_auc": 0.9248,
+    "holdout_roc_auc": 0.9249,
+    "holdout_minus_cv": 0.0001,
+    "cv_inside_holdout_ci": true
+  },
+  "confusion_matrix": {
+    "tn": 6768,
+    "fp": 654,
+    "fn": 662,
+    "tp": 1674
+  },
+  "slices": [
+    {
+      "column": "sex",
+      "value": "Female",
+      "rows": 3262,
+      "positive_rate": 0.1128,
+      "predicted_positive_rate": 0.0941,
+      "accuracy": 0.9353,
+      "roc_auc": 0.9474,
+      "recall": 0.6304,
+      "false_positive_rate": 0.0259
+    },
+    {
+      "column": "sex",
+      "value": "Male",
+      "rows": 6496,
+      "positive_rate": 0.303,
+      "predicted_positive_rate": 0.3111,
+      "accuracy": 0.8299,
+      "roc_auc": 0.9053,
+      "recall": 0.7327,
+      "false_positive_rate": 0.1279
+    },
+    {
+      "column": "race",
+      "value": "Amer-Indian-Eskimo",
+      "rows": 92,
+      "positive_rate": 0.1196,
+      "predicted_positive_rate": 0.0761,
+      "accuracy": 0.9348,
+      "roc_auc": 0.8687,
+      "recall": 0.5455,
+      "false_positive_rate": 0.0123
+    },
+    {
+      "column": "race",
+      "value": "Asian-Pac-Islander",
+      "rows": 314,
+      "positive_rate": 0.2357,
+      "predicted_positive_rate": 0.2675,
+      "accuracy": 0.8408,
+      "roc_auc": 0.8996,
+      "recall": 0.7297,
+      "false_positive_rate": 0.125
+    },
+    {
+      "column": "race",
+      "value": "Black",
+      "rows": 946,
+      "positive_rate": 0.1036,
+      "predicted_positive_rate": 0.1015,
+      "accuracy": 0.9345,
+      "roc_auc": 0.9604,
+      "recall": 0.6735,
+      "false_positive_rate": 0.0354
+    },
+    {
+      "column": "race",
+      "value": "Other",
+      "rows": 80,
+      "positive_rate": 0.1,
+      "predicted_positive_rate": 0.1,
+      "accuracy": 0.95
+    },
+    {
+      "column": "race",
+      "value": "White",
+      "rows": 8326,
+      "positive_rate": 0.2576,
+      "predicted_positive_rate": 0.2562,
+      "accuracy": 0.8566,
+      "roc_auc": 0.9204,
+      "recall": 0.7189,
+      "false_positive_rate": 0.0956
+    }
+  ],
+  "permutation_importance": [
+    {
+      "column": "marital-status",
+      "auc_drop": 0.0961
+    },
+    {
+      "column": "capital-gain",
+      "auc_drop": 0.0513
+    },
+    {
+      "column": "age",
+      "auc_drop": 0.0375
+    },
+    {
+      "column": "education",
+      "auc_drop": 0.0325
+    },
+    {
+      "column": "hours-per-week",
+      "auc_drop": 0.0121
+    },
+    {
+      "column": "capital-loss",
+      "auc_drop": 0.0119
+    },
+    {
+      "column": "occupation",
+      "auc_drop": 0.0116
+    },
+    {
+      "column": "relationship",
+      "auc_drop": 0.0028
+    },
+    {
+      "column": "workclass",
+      "auc_drop": 0.0013
+    },
+    {
+      "column": "sex",
+      "auc_drop": 0.0012
+    },
+    {
+      "column": "native-country",
+      "auc_drop": 0.0004
+    },
+    {
+      "column": "race",
+      "auc_drop": 0.0004
+    }
+  ]
+}

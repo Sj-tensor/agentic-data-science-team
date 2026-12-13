@@ -1,0 +1,9 @@
+{
+  "primary_metric": "roc_auc",
+  "candidates": [
+    {"name": "logit_c1", "estimator": "logistic_regression", "params": {"C": 1.0}, "why": "Simple, interpretable baseline; features include linear-friendly transforms."},
+    {"name": "logit_c01", "estimator": "logistic_regression", "params": {"C": 0.1}, "why": "Stronger regularisation, many one-hot columns."},
+    {"name": "rf_depth12", "estimator": "random_forest", "params": {"n_estimators": 300, "max_depth": 12, "min_samples_leaf": 5}, "why": "Captures interactions; depth limit to curb memorising."},
+    {"name": "hgb_small", "estimator": "hist_gradient_boosting", "params": {"learning_rate": 0.05, "max_depth": 4, "max_iter": 200}, "why": "Usually strongest on Adult-type tabular data; small to limit overfit."}
+  ]
+}

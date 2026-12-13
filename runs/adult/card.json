@@ -1,0 +1,60 @@
+{
+  "dataset": "adult",
+  "title": "Adult (Census) income",
+  "question": "Which adults earn more than 50K USD per year?",
+  "target": "class",
+  "decision_time": "When a person fills in the 1994 census form, before income is known.",
+  "columns": {
+    "age": "Age in years",
+    "workclass": "Type of employer",
+    "fnlwgt": "Census final weight",
+    "education": "Highest education level",
+    "education-num": "Education level as a number",
+    "marital-status": "Marital status",
+    "occupation": "Occupation",
+    "relationship": "Relationship within the household",
+    "race": "Race",
+    "sex": "Sex",
+    "capital-gain": "Capital gains",
+    "capital-loss": "Capital losses",
+    "hours-per-week": "Hours of work per week",
+    "native-country": "Country of origin"
+  },
+  "schema": {
+    "age": "number",
+    "workclass": "text",
+    "fnlwgt": "number",
+    "education": "text",
+    "education-num": "number",
+    "marital-status": "text",
+    "occupation": "text",
+    "relationship": "text",
+    "race": "text",
+    "sex": "text",
+    "capital-gain": "number",
+    "capital-loss": "number",
+    "hours-per-week": "number",
+    "native-country": "text",
+    "class": "number"
+  },
+  "slices": [
+    "sex",
+    "race"
+  ],
+  "group_key": null,
+  "cv_repeats": 1,
+  "sha256_train_file": "f75f2c8cfa2aac70a99c8c8e7234d524a8436f11481803a5c231eec6eda3cba9",
+  "split": {
+    "rows_raw": 48842,
+    "exact_duplicates_removed_before_split": 52,
+    "rows_train": 39032,
+    "rows_holdout": 9758,
+    "holdout_fraction": 0.2,
+    "seed": 2026,
+    "positive_rate_train": 0.2394,
+    "positive_rate_holdout": 0.2394,
+    "exact_rows_in_both_sides": 0,
+    "sha256_train": "f75f2c8cfa2aac70a99c8c8e7234d524a8436f11481803a5c231eec6eda3cba9",
+    "sha256_holdout": "6ac4f47cfda0af51e5c2b8958e0e2abb6197f61cb287ec417c76147f443aca01"
+  }
+}

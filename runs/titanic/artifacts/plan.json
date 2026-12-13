@@ -1,0 +1,19 @@
+{
+  "question": "Given only what is known about a passenger when the ship leaves its last port, how well can we rank passengers by their chance of surviving the sinking?",
+  "decision_time": "The moment the ship leaves its last port, before any accident. Only facts known at boarding/departure may be used (ticket class, sex, age, family counts, fare, port, name/title, ticket, cabin as booked). Facts created by the accident or its aftermath (boat = lifeboat assignment, body = body identification number) did not exist at that time and must not be used. home.dest and cabin need the auditor's judgement on whether they were known at departure and how they are missing.",
+  "primary_metric": "roc_auc",
+  "why_this_metric": "Both classes matter (positive rate 0.382, not rare) and the goal is a good ranking of passengers by survival risk. ROC AUC does not depend on a threshold and is not fooled by a majority guess. Fixed now, before any model exists; nobody changes it later.",
+  "secondary_metrics": ["pr_auc", "log_loss", "brier", "balanced_accuracy", "f1"],
+  "success_rule": "Use the harness repeated stratified CV (grouped by ticket, per card group_key, 3 repeats) on the training rows only. The chosen model succeeds if its mean CV ROC AUC beats the best of the two baselines (majority/constant guess, and a simple sex + pclass model) by more than one standard error of the fold differences, and if its Brier score and log loss are also not worse than that simple baseline. If the gain is within one standard error, we report that the simple model is as good and choose it. The hold-out is opened once, after the skeptic says go; a hold-out AUC more than about two standard errors below the CV estimate counts as a failed replication. Subgroup check: report AUC for sex and pclass slices; a slice with AUC near 0.5 is reported as a weakness.",
+  "risks": [
+    "Leakage: boat and body exist only because of the accident (body also marks death); using them gives a near-perfect but false score.",
+    "Missingness leaks: missing cabin, boat, body or home.dest may encode class or outcome, not departure-time facts. The auditor must check each.",
+    "Group leakage: family and shared-ticket passengers appear in several rows; random CV splits would inflate scores. Use group_key=ticket folds.",
+    "Preprocessing leakage: imputing age/fare or encoding titles on the full data before CV. All learning steps must be inside the pipeline.",
+    "Remembered knowledge: public notebooks, famous features and scores for this dataset. Any idea from memory must be flagged as such, and no remembered score is used as a target.",
+    "Tuning on CV then reporting the same CV: count every try in the ledger and apply the one-standard-error rule.",
+    "Strong sex and class signal means many models will look alike; small AUC gains may be noise.",
+    "Small data (1047 rows, about 400 positives): wide uncertainty, and the 262-row hold-out gives a noisy final check.",
+    "Historical dataset: results describe this ship and do not generalise to other events."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "flag_at": 0.85,
+  "columns": [
+    {
+      "column": "relationship",
+      "single_column_auc": 0.7769,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "marital-status",
+      "single_column_auc": 0.7687,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "occupation",
+      "single_column_auc": 0.7274,
+      "missingness_auc": 0.5225,
+      "flagged": false
+    },
+    {
+      "column": "education",
+      "single_column_auc": 0.7122,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "education-num",
+      "single_column_auc": 0.707,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "age",
+      "single_column_auc": 0.7001,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "hours-per-week",
+      "single_column_auc": 0.6726,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "sex",
+      "single_column_auc": 0.6169,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "capital-gain",
+      "single_column_auc": 0.6028,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "workclass",
+      "single_column_auc": 0.5818,
+      "missingness_auc": 0.5224,
+      "flagged": false
+    },
+    {
+      "column": "capital-loss",
+      "single_column_auc": 0.5493,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "race",
+      "single_column_auc": 0.5352,
+      "missingness_auc": 0.5,
+      "flagged": false
+    },
+    {
+      "column": "native-country",
+      "single_column_auc": 0.525,
+      "missingness_auc": 0.5008,
+      "flagged": false
+    },
+    {
+      "column": "fnlwgt",
+      "single_column_auc": 0.5179,
+      "missingness_auc": 0.5,
+      "flagged": false
+    }
+  ],
+  "flagged": []
+}

@@ -1,0 +1,74 @@
+{
+  "verdict": {
+    "verdict": "fix-first",
+    "checks": [
+      {
+        "check": "ds gates",
+        "result": "ok",
+        "evidence": "14 pass, 2 warn, 0 fail. But the gates do not catch a leak that was renamed."
+      },
+      {
+        "check": "leakage-hunter on kept columns",
+        "result": "problem",
+        "evidence": "features.py line 26: has_boat_place = boat.notna(). leakscan.json: boat single_column_auc 0.9648, missingness_auc 0.9676, flagged. The lifeboat is known only after the sinking, not when the ship leaves port (card.json decision_time)."
+      },
+      {
+        "check": "features.json matches features.py",
+        "result": "problem",
+        "evidence": "features.json describes has_boat_place as 'has an assigned lifeboat place', which hides that boat is a post-event column. Its own 'rejected' list says boat is excluded as a leak."
+      },
+      {
+        "check": "score too good to be true",
+        "result": "problem",
+        "evidence": "cv_results.json: logit_c1 AUC 0.993, accuracy 0.969. Raw logistic baseline is 0.9921, so it is also inflated. Typical Titanic AUC without boat is about 0.85."
+      },
+      {
+        "check": "model choice and one-SE rule",
+        "result": "ok",
+        "evidence": "4 configs tried, all in the ledger. logit_c1 is the best mean and the rule recommends it. Overfit gap 0.0024. The choice must be redone after the fix because every score came from leaky features."
+      },
+      {
+        "check": "row-safety and group stability",
+        "result": "ok",
+        "evidence": "gates: features_are_row_safe PASS. Ticket-grouped AUC 0.9940. Shuffled labels AUC 0.4959."
+      }
+    ],
+    "issues": [
+      {
+        "severity": "blocking",
+        "owner": "feature-engineer",
+        "finding": "has_boat_place is derived from the leaky column boat. It is a post-event fact: a passenger gets a lifeboat only when the ship is sinking. It makes the CV score false and breaks the decision-time rule.",
+        "evidence": "artifacts/features.py line 26; harness/leakscan.json boat missingness_auc 0.9676; cv AUC 0.993 for every candidate and the raw baseline.",
+        "fix": "Delete has_boat_place from features.py and features.json. Do not use boat in any form. Then re-run ds checkfeatures. Also add a rule or gate check so that features derived from excluded or flagged columns are caught."
+      },
+      {
+        "severity": "blocking",
+        "owner": "model-builder",
+        "finding": "All CV results, the threshold and the model choice used the leaky feature. They are invalid.",
+        "evidence": "cv_results.json features_sha 759a0bb1... was computed with has_boat_place.",
+        "fix": "After the feature fix, re-run ds train. Compare against the baselines and the one-SE rule again, update model_choice.json, and ask for a new review before the hold-out is opened. Expect AUC near 0.85 or lower. That is the honest level."
+      },
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "Gate WARN: the chosen model is not clearly above the raw logistic baseline (0.9930 vs 0.9921).",
+        "evidence": "gates beats_simple_baseline",
+        "fix": "Re-check after the fix. If the gap is still within one SE, say so in the report and prefer the simpler model."
+      },
+      {
+        "severity": "minor",
+        "owner": "feature-engineer",
+        "finding": "Other features are row-safe. sex_pclass and is_alone are redundant with sex, pclass and family_size, and the title list is fixed from the EDA.",
+        "evidence": "features.py lines 21-25",
+        "fix": "Optional. Keep them only if CV shows a benefit."
+      }
+    ],
+    "summary": "Do not open the hold-out yet. All hard gates pass, but has_boat_place is built from boat, a lifeboat fact that does not exist when the ship leaves port. The audit flagged boat as a leak (AUC 0.96). That is why CV AUC is 0.993. The feature-engineer must remove it. The model-builder must then re-train and re-choose, and a new review follows."
+  },
+  "gate_count": {
+    "pass": 14,
+    "warn": 2,
+    "fail": 0
+  },
+  "failed_gates": []
+}

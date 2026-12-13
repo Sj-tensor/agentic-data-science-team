@@ -1,0 +1,169 @@
+{
+  "rows": 1047,
+  "positive_rate": 0.382,
+  "duplicate_rows": 0,
+  "duplicate_rows_ignoring_target": 0,
+  "columns": [
+    {
+      "column": "pclass",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 3,
+      "min": 1.0,
+      "50%": 3.0,
+      "mean": 2.309,
+      "max": 3.0
+    },
+    {
+      "column": "name",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 1045,
+      "top_values": {
+        "Kelly, Mr. James": 2,
+        "Connolly, Miss. Kate": 2,
+        "Andersen-Jensen, Miss. Carla Christine Nielsine": 1,
+        "Gilnagh, Miss. Katherine 'Katie'": 1,
+        "Johnston, Mrs. Andrew G (Elizabeth 'Lily' Watson)": 1,
+        "Wilson, Miss. Helen Alice": 1
+      }
+    },
+    {
+      "column": "sex",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 2,
+      "top_values": {
+        "male": 672,
+        "female": 375
+      }
+    },
+    {
+      "column": "age",
+      "type": "number",
+      "missing_pct": 21.2,
+      "distinct": 93,
+      "min": 0.167,
+      "50%": 28.0,
+      "mean": 29.6,
+      "max": 80.0
+    },
+    {
+      "column": "sibsp",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 7,
+      "min": 0.0,
+      "50%": 0.0,
+      "mean": 0.511,
+      "max": 8.0
+    },
+    {
+      "column": "parch",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 8,
+      "min": 0.0,
+      "50%": 0.0,
+      "mean": 0.37,
+      "max": 9.0
+    },
+    {
+      "column": "ticket",
+      "type": "text",
+      "missing_pct": 0.0,
+      "distinct": 783,
+      "top_values": {
+        "CA. 2343": 9,
+        "1601": 8,
+        "CA 2144": 7,
+        "S.O.C. 14879": 7,
+        "3101295": 6,
+        "347088": 6
+      }
+    },
+    {
+      "column": "fare",
+      "type": "number",
+      "missing_pct": 0.1,
+      "distinct": 261,
+      "min": 0.0,
+      "50%": 14.454,
+      "mean": 33.272,
+      "max": 512.329
+    },
+    {
+      "column": "cabin",
+      "type": "text",
+      "missing_pct": 78.22,
+      "distinct": 160,
+      "top_values": {
+        "G6": 5,
+        "B57 B59 B63 B66": 5,
+        "B96 B98": 4,
+        "C22 C26": 4,
+        "D": 4,
+        "C23 C25 C27": 4
+      }
+    },
+    {
+      "column": "embarked",
+      "type": "text",
+      "missing_pct": 0.19,
+      "distinct": 3,
+      "top_values": {
+        "S": 722,
+        "C": 218,
+        "Q": 105
+      }
+    },
+    {
+      "column": "boat",
+      "type": "text",
+      "missing_pct": 63.04,
+      "distinct": 27,
+      "top_values": {
+        "13": 35,
+        "C": 33,
+        "15": 26,
+        "3": 24,
+        "14": 24,
+        "5": 22
+      }
+    },
+    {
+      "column": "body",
+      "type": "number",
+      "missing_pct": 90.93,
+      "distinct": 95,
+      "min": 1.0,
+      "50%": 149.0,
+      "mean": 160.905,
+      "max": 328.0
+    },
+    {
+      "column": "home.dest",
+      "type": "text",
+      "missing_pct": 44.7,
+      "distinct": 316,
+      "top_values": {
+        "New York, NY": 50,
+        "London": 10,
+        "Montreal, PQ": 9,
+        "Paris, France": 8,
+        "Cornwall / Akron, OH": 7,
+        "Wiltshire, England Niagara Falls, NY": 7
+      }
+    },
+    {
+      "column": "survived",
+      "type": "number",
+      "missing_pct": 0.0,
+      "distinct": 2,
+      "min": 0.0,
+      "50%": 0.0,
+      "mean": 0.382,
+      "max": 1.0
+    }
+  ]
+}

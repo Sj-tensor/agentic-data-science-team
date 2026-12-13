@@ -1,0 +1,20 @@
+{
+  "question": "Given the answers on a 1994 census form, can we rank adults by how likely they are to earn more than 50K USD per year (class = 1)?",
+  "decision_time": "When a person fills in the 1994 census form, before income is known. Only answers given on the form may be used. Nothing derived from the income or from the target may be used. Any column that is only known after income is known, or that encodes it, is excluded.",
+  "primary_metric": "roc_auc",
+  "why_this_metric": "The positive rate is about 24%, so it is not rare and both classes matter. The task is to rank people by likelihood. ROC AUC does not depend on a threshold and is not fooled by a majority guess. No threshold or cost for errors is given, so a probability metric is not primary.",
+  "secondary_metrics": ["pr_auc", "log_loss", "brier", "balanced_accuracy", "f1", "per-slice roc_auc for sex and race"],
+  "success_rule": "Use stratified cross-validation on the training rows only. The model must beat the best simple baseline (majority class and a one-feature or logistic regression baseline) in ROC AUC by more than 2 standard errors of the fold-wise difference. If not, report that there is no demonstrated gain. The final hold-out is scored once, after the model is chosen. It counts as a pass only if the hold-out ROC AUC falls within about 2 standard errors of the CV estimate and still beats the baseline. A pass also needs no slice (sex, race) to have a ROC AUC much lower than the overall score, and a calibration check (brier, log_loss) that is no worse than the baseline.",
+  "risks": [
+    "Leakage: education and education-num are the same information in two forms, and relationship and marital-status overlap. This is redundancy rather than leakage, but it can mislead feature importance. The auditor must check each column against the decision time.",
+    "fnlwgt is a census sampling weight, not a trait of the person. It may carry no signal or a sampling artifact, so check it before use.",
+    "Missing values in workclass, occupation and native-country are coded as blank or '?'. They may be informative, so handle them inside the cross-validation folds.",
+    "Preprocessing fitted on all training rows (encoders, imputers, scalers) would leak into CV. Fit them within folds only.",
+    "4 rows are duplicates when the target is ignored, and the same person could appear on both sides of a fold. The effect is small, but check it.",
+    "Tuning many models on CV and then picking the best gives an optimistic score. Use a small model set and the one-standard-error rule.",
+    "Fairness: sex and race are on the form and may drive predictions. Report per-slice metrics and do not claim the model is fair from an overall score alone.",
+    "The data are from 1994 and the labels are a 50K threshold, so results may not carry over to today. The split is random, not by time, so drift is untested.",
+    "Capital-gain has heavy tails and a 99999 code that may be a top-code. Treat it as a code, not a true amount.",
+    "The hold-out must be opened once. Any change to the model after seeing it makes the result invalid."
+  ]
+}

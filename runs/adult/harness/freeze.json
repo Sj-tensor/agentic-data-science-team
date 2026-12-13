@@ -1,0 +1,7 @@
+{
+  "artifacts/plan.json": "b9475499c282b03a69b7451b6a2a1bc6a2058f753052d02f3b5950ca906cba3c",
+  "artifacts/audit.json": "44513508424b6a09c767747635acc29f0b9e5d601f687e7c4864287f3c90253e",
+  "artifacts/features.py": "d2ce51ff2f2672189b776853bc1f14666fefa008a7fde029e10b47f8da729b52",
+  "artifacts/model_choice.json": "83f373e3c64ad528f7a1413ff8071e9b2c5a2dd0a18b58dd92c9a4754e67eef2",
+  "harness/cv_results.json": "aef8912abf6688c68824191ac2f2ebe9da1e56d2c162efc2c7286d74d9152141"
+}

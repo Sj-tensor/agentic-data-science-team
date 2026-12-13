@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "finding": "Sex and class dominate survival, and they interact: women in 1st/2nd class almost all survive, 3rd-class women are near a coin flip, and men in 2nd/3rd class rarely survive.",
+      "evidence": "female 0.728 (n=375) vs male 0.189 (n=672). Female by class: 1st 0.955 (n=111), 2nd 0.882 (n=85), 3rd 0.514 (n=179). Male by class: 1st 0.374 (n=139), 2nd 0.129 (n=139), 3rd 0.145 (n=394). Figure eda_sex_class.png.",
+      "action": "The sex+pclass baseline will be strong, so judge every other feature by its gain over it. Use a model that can capture the sex x pclass interaction (trees, or an explicit interaction term). Report AUC on the sex and pclass slices."
+    },
+    {
+      "finding": "Title adds information beyond sex: Master (boys) survive more than Mr, and the Mr group is large and low.",
+      "evidence": "Mr 0.161 (n=603), Master 0.510 (n=49), Miss 0.688 (n=218), Mrs 0.776 (n=152), Rare titles 0.400 (n=25, a hint only). Figure eda_title.png.",
+      "action": "Extract a title row by row, group titles under 30 rows into Rare, and let CV decide whether it beats sex plus age."
+    },
+    {
+      "finding": "Age is weakly informative, mostly through young children and the very old. Among men there is a jump for boys under 12, and among adults there is little gradient.",
+      "evidence": "Age bins: 0-5 0.660 (n=47), 5-12 0.448 (n=29), 18-30 0.365 (n=329), 60+ 0.192 (n=26). Men 12-18 0.128 (n=39) vs men 0-5 0.591 (n=22). Women 5-12 0.364 (n=11) is too small to read. Figure eda_age.png.",
+      "action": "Use age with a child flag (under about 13) or a tree model, not a linear term. Impute inside the CV fold."
+    },
+    {
+      "finding": "A missing age is linked with lower survival, and is partly confounded with class.",
+      "evidence": "age blank 0.275 (n=222) vs known 0.411 (n=825). I did not adjust for pclass.",
+      "action": "Add an age-missing flag inside the pipeline. It is cheap, but check that it adds something beyond pclass."
+    },
+    {
+      "finding": "Family size has a non-monotonic link: solo travellers and large families do worst.",
+      "evidence": "sibsp+parch: 0 -> 0.300 (n=633), 1 -> 0.534 (n=189), 2 -> 0.569 (n=123), 3 -> 0.711 (n=38), 4 -> 0.353 (n=17, hint), 5+ -> 0.128 (n=47). Figure eda_family.png.",
+      "action": "Build family_size = sibsp+parch+1 plus an is_alone flag, and cap or bin the large values. Use a tree or binned form, not a linear term."
+    },
+    {
+      "finding": "Passengers sharing a ticket tend to share fate, and ticket group size is linked with survival. This is also a CV risk.",
+      "evidence": "Ticket group size 1: 0.290 (n=625), 2: 0.544 (n=206), 3: 0.625 (n=96), 4: 0.575 (n=40), 5+: 0.300 (n=80). Of 158 tickets with 2+ rows, 62% have all rows with the same outcome. Figure eda_ticket_group.png.",
+      "action": "Use ticket-grouped CV, as planned. A ticket-size feature is a count within the data the model sees, so it must be computed without labels. Within one fold, use only that row's own ticket text or count the rows in the given dataset. Check it adds value over family size before keeping it."
+    },
+    {
+      "finding": "Fare and cabin signal is largely a proxy for class. Within 3rd class fare has no link with survival, while a recorded cabin raises the rate within each class, but groups outside 1st class are tiny.",
+      "evidence": "Fare-survival correlation by class: 1st 0.168 (n=250), 2nd 0.096 (n=224), 3rd 0.004 (n=573). Has cabin: 0.658 (n=228) vs 0.305 (n=819). Has cabin within class: 1st 0.660 (n=200) vs no cabin 0.520 (n=50); 2nd 0.765 (n=17) vs 0.386 (n=207); 3rd 0.455 (n=11) vs 0.256 (n=562). 12 rows have fare 0.",
+      "action": "Keep fare as log1p and treat has-cabin with care. The audit says its blank pattern may reflect record keeping, so do not trust it beyond pclass/fare. Test it in CV against the plain pclass model before keeping it."
+    },
+    {
+      "finding": "Port and home.dest blank flag show links that are probably class mix, not independent signals.",
+      "evidence": "Embarked C 0.550 (n=218), Q 0.381 (n=105), S 0.330 (n=722). home.dest blank 0.276 (n=468) vs filled 0.468 (n=579). I did not control for pclass.",
+      "action": "Embarked is a candidate feature, kept only if CV shows a gain over pclass. Drop the home.dest blank flag unless it gains over pclass, because the audit says it may reflect after-the-fact record gathering."
+    }
+  ],
+  "feature_ideas": [
+    {"idea": "title extracted from name (Mr/Mrs/Miss/Master/Rare), titles under 30 rows grouped as Rare", "why": "Carries sex and age-group signal in one column", "row_safe": true},
+    {"idea": "family_size = sibsp + parch + 1, and is_alone", "why": "Non-monotonic link with survival", "row_safe": true},
+    {"idea": "is_child = age < 13 (with age_missing flag)", "why": "Young children stand out, mostly boys. Age is 21% blank", "row_safe": true},
+    {"idea": "sex x pclass interaction", "why": "The effect of class differs sharply by sex", "row_safe": true},
+    {"idea": "log1p(fare), plus has_cabin flag from the cabin column", "why": "Fare is skewed. Has-cabin is a candidate but is mostly a class proxy", "row_safe": true},
+    {"idea": "ticket group size counted over the rows of the training data only", "why": "Linked with survival, but depends on other rows, so it must be built inside the pipeline with no labels, and only if it beats family_size", "row_safe": false}
+  ],
+  "cuts_checked": 18,
+  "notes": "boat and body were excluded per the audit and were not analysed. 18 cuts were checked in the script, and the dozen or so conditional tables inside them mean the small-group results (n<30) are hints only. All rates are descriptive links on the training rows; no causes are claimed."
+}

@@ -1,0 +1,18 @@
+{
+  "verdict": "go",
+  "checks": [
+    {"check": "ds gates", "result": "ok", "evidence": "harness/gates.json: 15 pass, 0 warn, 0 fail"},
+    {"check": "leakage on every kept column vs decision time", "result": "ok", "evidence": "harness/leakscan.json: max single-column AUC 0.777 (relationship), max missingness AUC 0.523, none flagged; all kept columns are answers on the 1994 form"},
+    {"check": "features.py matches features.json", "result": "ok", "evidence": "Each feature is row-only. The education lookup is fixed and covers all 16 levels. The caps and flags match their descriptions. Blanks stay NaN. No pattern that never matches."},
+    {"check": "excluded columns", "result": "ok", "evidence": "fnlwgt (sampling weight, AUC 0.518) and education-num (copy of education) are excluded and the exclusion is recorded in cv_results.json"},
+    {"check": "baselines and choice", "result": "ok", "evidence": "hgb_small AUC 0.9248 +/-0.0024 SE vs raw logistic 0.9064 and majority 0.5; the gap of 0.018 is well over 2 SE; only candidate within 1 SE"},
+    {"check": "overfit and settings tried", "result": "ok", "evidence": "train AUC 0.9308 vs CV 0.9248 (gap 0.006); 4 settings in total, all on the ledger; shuffled-label AUC 0.5052"},
+    {"check": "split integrity", "result": "ok", "evidence": "card.json: duplicates removed before the split, 0 exact rows on both sides, train hash unchanged"}
+  ],
+  "issues": [
+    {"severity": "minor", "owner": "model-builder", "finding": "Per-slice ROC AUC for sex and race, which the success rule requires, is not in cv_results.json.", "evidence": "model_plan secondary metrics and plan.json success_rule vs harness/cv_results.json, which has only overall metrics", "fix": "Report the slice AUCs on the hold-out in the final report. Do not change the model after seeing them."},
+    {"severity": "minor", "owner": "data-auditor", "finding": "4 near-duplicate rows (same inputs) could fall on both sides of a CV fold. The effect is negligible. Date and drift are untested because the split is random and the data are from 1994.", "evidence": "audit.json duplicate_rows_ignoring_target = 4", "fix": "Mention it as a limitation in the report."},
+    {"severity": "minor", "owner": "model-builder", "finding": "The CV used 1 repeat of 5 folds, so the SE estimate is rough. The margin over the baseline is large enough that this does not change the choice.", "evidence": "cv_results.json cv: 5-fold x 1", "fix": "State this in the report."}
+  ],
+  "summary": "All 15 hard gates pass. I found no leakage: every kept column is a form answer known before income. The features are row-safe and match their descriptions. The chosen model, hgb_small, beats the raw logistic baseline by about 0.018 AUC, which is many standard errors. The overfit gap is small and only 4 settings were tried. The remaining issues are minor and belong in the report. The hold-out may be opened once."
+}

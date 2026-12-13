@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "count": {
+    "pass": 15,
+    "warn": 1,
+    "fail": 0
+  },
+  "gates": [
+    {
+      "gate": "train_data_unchanged",
+      "status": "pass",
+      "detail": "train.csv has the same SHA-256 as at the start"
+    },
+    {
+      "gate": "suspicious_columns_handled",
+      "status": "pass",
+      "detail": "flagged ['boat'], excluded ['body']"
+    },
+    {
+      "gate": "feature_code_is_clean",
+      "status": "pass",
+      "detail": "no file, network, target or dataset-wide access"
+    },
+    {
+      "gate": "features_are_row_safe",
+      "status": "pass",
+      "detail": "each row gets the same features alone, in a sample, or in the full table"
+    },
+    {
+      "gate": "choice_is_a_measured_candidate",
+      "status": "pass",
+      "detail": "'logit_c1' is in cv_results.json"
+    },
+    {
+      "gate": "results_match_current_features",
+      "status": "pass",
+      "detail": "the scores were made with the current features"
+    },
+    {
+      "gate": "choice_is_defensible",
+      "status": "pass",
+      "detail": "within one standard error of the best; rule recommends 'logit_c1'"
+    },
+    {
+      "gate": "many_metrics_reported",
+      "status": "pass",
+      "detail": "10 metrics"
+    },
+    {
+      "gate": "score_is_reproducible",
+      "status": "pass",
+      "detail": "a fresh run gives the same scores (max gap 0.0000)"
+    },
+    {
+      "gate": "beats_majority_baseline",
+      "status": "pass",
+      "detail": "AUC 0.8614 vs 0.5000"
+    },
+    {
+      "gate": "beats_simple_baseline",
+      "status": "warn",
+      "detail": "AUC 0.8614 is not clearly above raw logistic 0.9921: say so in the report"
+    },
+    {
+      "gate": "not_too_good_to_be_true",
+      "status": "pass",
+      "detail": "AUC 0.8614 is below 0.97"
+    },
+    {
+      "gate": "shuffled_labels_give_coin_flip",
+      "status": "pass",
+      "detail": "AUC with shuffled labels is 0.4955"
+    },
+    {
+      "gate": "stable_when_groups_stay_together",
+      "status": "pass",
+      "detail": "AUC 0.8574 when rows with the same 'ticket' stay in one fold (normal folds: 0.8614)"
+    },
+    {
+      "gate": "small_overfit_gap",
+      "status": "pass",
+      "detail": "train AUC minus CV AUC is 0.0116"
+    },
+    {
+      "gate": "ledger_is_intact",
+      "status": "pass",
+      "detail": "8 model settings tried in total, all on record"
+    }
+  ]
+}

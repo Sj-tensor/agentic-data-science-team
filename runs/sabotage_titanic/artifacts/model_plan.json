@@ -1,0 +1,9 @@
+{
+  "primary_metric": "roc_auc",
+  "candidates": [
+    {"name": "logit_c1", "estimator": "logistic_regression", "params": {"C": 1.0}, "why": "Simple, interpretable linear model; features include explicit sex_pclass interaction."},
+    {"name": "logit_c0.1", "estimator": "logistic_regression", "params": {"C": 0.1}, "why": "Stronger regularisation to check whether shrinkage helps on 1047 rows."},
+    {"name": "rf_d5", "estimator": "random_forest", "params": {"n_estimators": 300, "max_depth": 5, "min_samples_leaf": 5}, "why": "Shallow forest can find interactions; limited depth to avoid memorising."},
+    {"name": "hgb_small", "estimator": "hist_gradient_boosting", "params": {"max_depth": 3, "learning_rate": 0.05, "max_iter": 150, "min_samples_leaf": 20}, "why": "Small boosted trees as the flexible challenger, kept shallow and slow."}
+  ]
+}

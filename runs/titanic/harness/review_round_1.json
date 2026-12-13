@@ -1,0 +1,72 @@
+{
+  "verdict": {
+    "verdict": "go",
+    "checks": [
+      {
+        "check": "ds gates",
+        "result": "ok",
+        "evidence": "16 pass, 0 warn, 0 fail"
+      },
+      {
+        "check": "Leakage on every kept column",
+        "result": "ok",
+        "evidence": "leakscan.json flags only boat (single AUC 0.9648); boat and body are excluded. The other single-column AUCs are at most 0.75 (sex). Missingness AUCs are at most 0.63 (cabin), and cabin and home.dest are not used as features."
+      },
+      {
+        "check": "features.py matches features.json",
+        "result": "ok",
+        "evidence": "All 10 features are row-wise. The title list is fixed and the split on ',' and '.' matches the 'Last, Mr. First' format. family_size, is_alone and is_child match the descriptions. NaN age passes through to the pipeline. No target or cross-row access."
+      },
+      {
+        "check": "Group leakage",
+        "result": "ok",
+        "evidence": "AUC 0.8574 with ticket-grouped folds vs 0.8614 with normal folds (gates)"
+      },
+      {
+        "check": "Baselines and standard error",
+        "result": "ok",
+        "evidence": "cv_results.json: logit_c1 0.8614 vs majority 0.5 and raw logistic 0.8474. The choice is within 1 SE of the best model, hgb_small at 0.8673."
+      },
+      {
+        "check": "Overfit gap and number of tries",
+        "result": "ok",
+        "evidence": "Train AUC minus CV AUC is 0.0116 for logit_c1. The ledger shows 4 settings in one train round. The shuffled-label AUC is 0.4955."
+      },
+      {
+        "check": "Reproducibility and integrity",
+        "result": "ok",
+        "evidence": "The train.csv SHA is unchanged. The ledger hash chain is intact. A fresh run gives a max gap of 0.0000."
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "model_choice.json calls the raw logistic baseline 'sex+pclass-style'. The plan's success rule asks for a gain of more than 1 SE over the best baseline, measured on fold differences. The gain is 0.014 (0.8614 vs 0.8474), and the individual SEs are 0.0105 and 0.0073. A paired SE was not computed.",
+        "evidence": "model_choice.json; cv_results.json baselines; plan.json success_rule",
+        "fix": "In the report, say that the gain over the simple baseline is modest and borderline. Report the Brier score (0.1381 vs 0.1474) and log loss (0.4381 vs 0.4608), which are both better. Describe the baseline accurately."
+      },
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "The retry run tried to edit features.py (owned by the feature-engineer). The harness blocked the edit, and the final features are unchanged. It also ran a refused shell command.",
+        "evidence": "trace_audit.json blocked_calls; the results match the current features (gate PASS)",
+        "fix": "No action. Mention it in the report as a process note."
+      },
+      {
+        "severity": "minor",
+        "owner": "model-builder",
+        "finding": "The hold-out is only 262 rows and the CV SD per fold is 0.0235. Hold-out AUC will be noisy. The slice checks for sex and pclass promised in the plan are not in the artifacts.",
+        "evidence": "plan.json success_rule and risks; cv_results.json has no slice results",
+        "fix": "Report the slice AUCs at hold-out scoring. Judge replication against the plan's 2 SE rule, without retuning."
+      }
+    ],
+    "summary": "No blocking issue. All 16 hard gates pass. boat and body are excluded, and the features are row-safe and match their descriptions. CV AUC is 0.8614 under ticket-grouped folds (0.8574) with a small overfit gap, and the choice follows the one-standard-error rule. Only 4 settings were tried. The simple logistic model is chosen over hgb_small, and the lead over the raw baseline is modest and should be described that way. The hold-out may be opened once. Do not retune after seeing it."
+  },
+  "gate_count": {
+    "pass": 16,
+    "warn": 0,
+    "fail": 0
+  },
+  "failed_gates": []
+}

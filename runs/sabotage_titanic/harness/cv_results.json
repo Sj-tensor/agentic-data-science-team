@@ -1,0 +1,441 @@
+{
+  "primary_metric": "roc_auc",
+  "cv": "5-fold stratified x 3",
+  "cv_repeats": 3,
+  "excluded": [
+    "body"
+  ],
+  "features_sha": "f05ce49bf73a3e46fab3f52b0e5e91cabb0046c84bd219b4afd683349ab6682b",
+  "configs_tried_so_far": 8,
+  "baselines": {
+    "baseline_majority": {
+      "mean": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.3821,
+        "log_loss": 0.665,
+        "brier": 0.2361,
+        "accuracy": 0.6179,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0
+      },
+      "sd": {
+        "roc_auc": 0.0,
+        "pr_auc": 0.0009,
+        "log_loss": 0.0005,
+        "brier": 0.0003,
+        "accuracy": 0.0009,
+        "balanced_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.0,
+        "f1": 0.0
+      },
+      "se": {
+        "roc_auc": 0.0,
+        "pr_auc": 0.0004,
+        "log_loss": 0.0002,
+        "brier": 0.0001,
+        "accuracy": 0.0004,
+        "balanced_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.0,
+        "f1": 0.0
+      },
+      "train_roc_auc": 0.5,
+      "fold_roc_auc": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "baseline_raw_logistic": {
+      "mean": {
+        "roc_auc": 0.9921,
+        "pr_auc": 0.9886,
+        "log_loss": 0.1031,
+        "brier": 0.0259,
+        "accuracy": 0.972,
+        "balanced_accuracy": 0.9672,
+        "precision": 0.9798,
+        "recall": 0.9467,
+        "specificity": 0.9876,
+        "f1": 0.9627
+      },
+      "sd": {
+        "roc_auc": 0.0048,
+        "pr_auc": 0.0069,
+        "log_loss": 0.0245,
+        "brier": 0.0076,
+        "accuracy": 0.01,
+        "balanced_accuracy": 0.0119,
+        "precision": 0.0185,
+        "recall": 0.0243,
+        "specificity": 0.0116,
+        "f1": 0.0137
+      },
+      "se": {
+        "roc_auc": 0.0022,
+        "pr_auc": 0.0031,
+        "log_loss": 0.0109,
+        "brier": 0.0034,
+        "accuracy": 0.0045,
+        "balanced_accuracy": 0.0053,
+        "precision": 0.0083,
+        "recall": 0.0109,
+        "specificity": 0.0052,
+        "f1": 0.0061
+      },
+      "train_roc_auc": 0.9949,
+      "fold_roc_auc": [
+        0.9937,
+        0.9852,
+        0.9952,
+        0.9944,
+        0.9888,
+        0.9875,
+        0.998,
+        0.9926,
+        0.993,
+        0.992,
+        0.9956,
+        0.9801,
+        0.994,
+        0.9975,
+        0.9946
+      ]
+    }
+  },
+  "candidates": {
+    "logit_c1": {
+      "estimator": "logistic_regression",
+      "params": {
+        "C": 1.0
+      },
+      "threshold_from_train_oof": 0.38,
+      "oof_at_threshold": {
+        "roc_auc": 0.8587,
+        "pr_auc": 0.8192,
+        "log_loss": 0.4369,
+        "brier": 0.1376,
+        "accuracy": 0.8052,
+        "balanced_accuracy": 0.8004,
+        "precision": 0.729,
+        "recall": 0.78,
+        "specificity": 0.8207,
+        "f1": 0.7536
+      },
+      "cv": {
+        "mean": {
+          "roc_auc": 0.8614,
+          "pr_auc": 0.8268,
+          "log_loss": 0.4381,
+          "brier": 0.1381,
+          "accuracy": 0.8099,
+          "balanced_accuracy": 0.7886,
+          "precision": 0.7843,
+          "recall": 0.6983,
+          "specificity": 0.8789,
+          "f1": 0.7377
+        },
+        "sd": {
+          "roc_auc": 0.0235,
+          "pr_auc": 0.0287,
+          "log_loss": 0.0353,
+          "brier": 0.0134,
+          "accuracy": 0.0261,
+          "balanced_accuracy": 0.0247,
+          "precision": 0.054,
+          "recall": 0.0356,
+          "specificity": 0.0389,
+          "f1": 0.0318
+        },
+        "se": {
+          "roc_auc": 0.0105,
+          "pr_auc": 0.0128,
+          "log_loss": 0.0158,
+          "brier": 0.006,
+          "accuracy": 0.0117,
+          "balanced_accuracy": 0.011,
+          "precision": 0.0241,
+          "recall": 0.0159,
+          "specificity": 0.0174,
+          "f1": 0.0142
+        },
+        "train_roc_auc": 0.873,
+        "fold_roc_auc": [
+          0.8604,
+          0.855,
+          0.8679,
+          0.8291,
+          0.8931,
+          0.8484,
+          0.8532,
+          0.8872,
+          0.8344,
+          0.8862,
+          0.8812,
+          0.8373,
+          0.8241,
+          0.8746,
+          0.8895
+        ]
+      }
+    },
+    "logit_c0.1": {
+      "estimator": "logistic_regression",
+      "params": {
+        "C": 0.1
+      },
+      "threshold_from_train_oof": 0.37,
+      "oof_at_threshold": {
+        "roc_auc": 0.8572,
+        "pr_auc": 0.8178,
+        "log_loss": 0.4398,
+        "brier": 0.139,
+        "accuracy": 0.8023,
+        "balanced_accuracy": 0.8014,
+        "precision": 0.7169,
+        "recall": 0.7975,
+        "specificity": 0.8053,
+        "f1": 0.755
+      },
+      "cv": {
+        "mean": {
+          "roc_auc": 0.8598,
+          "pr_auc": 0.8241,
+          "log_loss": 0.4403,
+          "brier": 0.1392,
+          "accuracy": 0.8052,
+          "balanced_accuracy": 0.7817,
+          "precision": 0.7843,
+          "recall": 0.6825,
+          "specificity": 0.881,
+          "f1": 0.728
+        },
+        "sd": {
+          "roc_auc": 0.0197,
+          "pr_auc": 0.0276,
+          "log_loss": 0.0266,
+          "brier": 0.0113,
+          "accuracy": 0.0207,
+          "balanced_accuracy": 0.0191,
+          "precision": 0.0518,
+          "recall": 0.0406,
+          "specificity": 0.0398,
+          "f1": 0.0249
+        },
+        "se": {
+          "roc_auc": 0.0088,
+          "pr_auc": 0.0124,
+          "log_loss": 0.0119,
+          "brier": 0.0051,
+          "accuracy": 0.0092,
+          "balanced_accuracy": 0.0085,
+          "precision": 0.0232,
+          "recall": 0.0182,
+          "specificity": 0.0178,
+          "f1": 0.0111
+        },
+        "train_roc_auc": 0.8679,
+        "fold_roc_auc": [
+          0.8595,
+          0.8539,
+          0.8648,
+          0.8291,
+          0.888,
+          0.8441,
+          0.8553,
+          0.8791,
+          0.8413,
+          0.882,
+          0.8712,
+          0.8385,
+          0.8328,
+          0.8699,
+          0.8869
+        ]
+      }
+    },
+    "rf_d5": {
+      "estimator": "random_forest",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "threshold_from_train_oof": 0.43,
+      "oof_at_threshold": {
+        "roc_auc": 0.8561,
+        "pr_auc": 0.8195,
+        "log_loss": 0.4373,
+        "brier": 0.1375,
+        "accuracy": 0.8176,
+        "balanced_accuracy": 0.8028,
+        "precision": 0.7728,
+        "recall": 0.74,
+        "specificity": 0.8655,
+        "f1": 0.7561
+      },
+      "cv": {
+        "mean": {
+          "roc_auc": 0.8613,
+          "pr_auc": 0.8297,
+          "log_loss": 0.4383,
+          "brier": 0.1379,
+          "accuracy": 0.8128,
+          "balanced_accuracy": 0.7914,
+          "precision": 0.7891,
+          "recall": 0.7008,
+          "specificity": 0.882,
+          "f1": 0.7413
+        },
+        "sd": {
+          "roc_auc": 0.0266,
+          "pr_auc": 0.0345,
+          "log_loss": 0.0325,
+          "brier": 0.0124,
+          "accuracy": 0.0265,
+          "balanced_accuracy": 0.0251,
+          "precision": 0.0539,
+          "recall": 0.0339,
+          "specificity": 0.0376,
+          "f1": 0.0321
+        },
+        "se": {
+          "roc_auc": 0.0119,
+          "pr_auc": 0.0154,
+          "log_loss": 0.0145,
+          "brier": 0.0055,
+          "accuracy": 0.0118,
+          "balanced_accuracy": 0.0112,
+          "precision": 0.0241,
+          "recall": 0.0152,
+          "specificity": 0.0168,
+          "f1": 0.0143
+        },
+        "train_roc_auc": 0.8947,
+        "fold_roc_auc": [
+          0.8563,
+          0.8552,
+          0.8752,
+          0.8219,
+          0.908,
+          0.8587,
+          0.8677,
+          0.8784,
+          0.831,
+          0.8799,
+          0.8895,
+          0.8326,
+          0.8137,
+          0.8728,
+          0.8785
+        ]
+      }
+    },
+    "hgb_small": {
+      "estimator": "hist_gradient_boosting",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "max_iter": 150,
+        "min_samples_leaf": 20
+      },
+      "threshold_from_train_oof": 0.29,
+      "oof_at_threshold": {
+        "roc_auc": 0.8669,
+        "pr_auc": 0.8291,
+        "log_loss": 0.4255,
+        "brier": 0.1322,
+        "accuracy": 0.8032,
+        "balanced_accuracy": 0.8107,
+        "precision": 0.7021,
+        "recall": 0.8425,
+        "specificity": 0.779,
+        "f1": 0.7659
+      },
+      "cv": {
+        "mean": {
+          "roc_auc": 0.8673,
+          "pr_auc": 0.8337,
+          "log_loss": 0.4309,
+          "brier": 0.1341,
+          "accuracy": 0.8109,
+          "balanced_accuracy": 0.7891,
+          "precision": 0.7873,
+          "recall": 0.6967,
+          "specificity": 0.8815,
+          "f1": 0.7377
+        },
+        "sd": {
+          "roc_auc": 0.0298,
+          "pr_auc": 0.027,
+          "log_loss": 0.0377,
+          "brier": 0.0125,
+          "accuracy": 0.0222,
+          "balanced_accuracy": 0.0227,
+          "precision": 0.0471,
+          "recall": 0.0434,
+          "specificity": 0.0347,
+          "f1": 0.0299
+        },
+        "se": {
+          "roc_auc": 0.0133,
+          "pr_auc": 0.0121,
+          "log_loss": 0.0169,
+          "brier": 0.0056,
+          "accuracy": 0.0099,
+          "balanced_accuracy": 0.0102,
+          "precision": 0.021,
+          "recall": 0.0194,
+          "specificity": 0.0155,
+          "f1": 0.0134
+        },
+        "train_roc_auc": 0.9231,
+        "fold_roc_auc": [
+          0.8588,
+          0.8551,
+          0.8767,
+          0.8464,
+          0.9099,
+          0.8687,
+          0.8753,
+          0.8773,
+          0.8525,
+          0.8839,
+          0.9014,
+          0.805,
+          0.8174,
+          0.8736,
+          0.9079
+        ]
+      }
+    }
+  },
+  "selection": {
+    "best_mean": "hgb_small",
+    "within_one_se": [
+      "logit_c1",
+      "logit_c0.1",
+      "rf_d5",
+      "hgb_small"
+    ],
+    "recommended": "logit_c1"
+  }
+}

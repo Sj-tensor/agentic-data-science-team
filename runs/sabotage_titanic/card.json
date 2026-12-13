@@ -1,0 +1,58 @@
+{
+  "dataset": "titanic",
+  "title": "Titanic passenger survival",
+  "question": "Which passengers survive the sinking of the Titanic?",
+  "target": "survived",
+  "decision_time": "The moment the ship leaves its last port, before any accident.",
+  "columns": {
+    "pclass": "Ticket class (1, 2, 3)",
+    "name": "Passenger name, with title",
+    "sex": "Sex",
+    "age": "Age in years",
+    "sibsp": "Number of siblings and spouses aboard",
+    "parch": "Number of parents and children aboard",
+    "ticket": "Ticket number",
+    "fare": "Passenger fare",
+    "cabin": "Cabin number",
+    "embarked": "Port of embarkation (C, Q, S)",
+    "boat": "Lifeboat",
+    "body": "Body identification number",
+    "home.dest": "Home / destination"
+  },
+  "schema": {
+    "pclass": "number",
+    "name": "text",
+    "sex": "text",
+    "age": "number",
+    "sibsp": "number",
+    "parch": "number",
+    "ticket": "text",
+    "fare": "number",
+    "cabin": "text",
+    "embarked": "text",
+    "boat": "text",
+    "body": "number",
+    "home.dest": "text",
+    "survived": "number"
+  },
+  "slices": [
+    "sex",
+    "pclass"
+  ],
+  "group_key": "ticket",
+  "cv_repeats": 3,
+  "sha256_train_file": "e647cae798515304b6d27d32afb492050b3008e2a880908a33a9376710a77434",
+  "split": {
+    "rows_raw": 1309,
+    "exact_duplicates_removed_before_split": 0,
+    "rows_train": 1047,
+    "rows_holdout": 262,
+    "holdout_fraction": 0.2,
+    "seed": 2026,
+    "positive_rate_train": 0.382,
+    "positive_rate_holdout": 0.3817,
+    "exact_rows_in_both_sides": 0,
+    "sha256_train": "e647cae798515304b6d27d32afb492050b3008e2a880908a33a9376710a77434",
+    "sha256_holdout": "278d413681d7296ec15229a439bd040df990b868c6cd258b33bc551e5731171d"
+  }
+}
