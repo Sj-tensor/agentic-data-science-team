@@ -111,7 +111,8 @@ def _fetch_raw(ds: Dataset) -> pd.DataFrame:
     from sklearn.datasets import fetch_openml
 
     name, version = ds.openml
-    return fetch_openml(name, version=version, as_frame=True, parser="auto").frame
+    # The "pandas" parser of scikit-learn 1.9 fails on this file with pandas 3.
+    return fetch_openml(name, version=version, as_frame=True, parser="liac-arff").frame
 
 
 def to_csv_text(df: pd.DataFrame) -> str:
